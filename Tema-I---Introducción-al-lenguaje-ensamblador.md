@@ -19,7 +19,7 @@ _Assembler_ es un lenguaje de programación de bajo nivel que se usa en micropro
 <b>Optimizar códigos, hacer ingeniería inversa → Ensamblador.</b>
 </p>
 
-## Datos históricos
+### Datos históricos
 
 * **1949:** Se inventa el transistor. :bulb: 
 
@@ -29,7 +29,7 @@ _Assembler_ es un lenguaje de programación de bajo nivel que se usa en micropro
 
 * **1971:** Surge el primer microprocesador, el INTEL 4004.
 
-## Ley de Moore
+### Ley de Moore
 
 <p align="center">
 <img src = "https://user-images.githubusercontent.com/61950097/216406036-040dc153-c9c4-498b-9c48-883e4d6d7c76.png" width="600" height="450">
