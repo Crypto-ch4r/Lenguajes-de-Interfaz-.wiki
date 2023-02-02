@@ -1,6 +1,10 @@
 # 1.1 - Importancia de programación en lenguaje ensamblador
 
+### Definiciones importantes 
+
 **Lenguajes de computadora.-** Los lenguajes de computadora, son una **sintaxis codificada** usada por _programadores_ para comunicarse con ella. En la siguiente imagen podemos apreciar algunos ejemplos de ellos.
+
+
 
 <p align="center">
 <img src = "https://user-images.githubusercontent.com/61950097/216386670-e46bf4db-f71f-44c9-b302-19d2a1b65d28.png">
