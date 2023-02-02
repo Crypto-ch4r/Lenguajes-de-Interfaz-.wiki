@@ -11,9 +11,11 @@ _Assembler_ es un lenguaje de programación de bajo nivel que se usa en micropro
 
 :warning: **NOTA:** :warning: Ningún lenguaje ensamblador es igual. **Cada procesador** tiene sus instrucciones y sintaxis que lo caracteriza y diferencia de otros. Un procesador Intel **no tiene las mismas instrucciones** que un procesador AMD.
 
-### Optimizar códigos, hacer ingeniería inversa → Ensamblador.
+<p align="center"> 
+<b>Optimizar códigos, hacer ingeniería inversa → Ensamblador.</b>
+</p>
 
-## Datos históricos :mantelpiece_clock:
+## Datos históricos
 
 * **1949:** Se inventa el transistor. :bulb: 
 
