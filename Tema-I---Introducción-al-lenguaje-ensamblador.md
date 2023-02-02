@@ -10,7 +10,7 @@
 <img src = "https://user-images.githubusercontent.com/61950097/216386670-e46bf4db-f71f-44c9-b302-19d2a1b65d28.png">
 <p/> 
 
-## ¿Qué es el lenguaje ensamblador y cuál es su importancia?
+### ¿Qué es el lenguaje ensamblador y cuál es su importancia?
 _Assembler_ es un lenguaje de programación de bajo nivel que se usa en microprocesadores. Su estructura se acerca bastante a lo que es el lenguaje máquina. El primer lenguaje ensamblador surgió en los 50s gracias a **Kathleen Booth** marcando un antes y un después en el mundo de la programación ya que gracias al surgimiento del primer lenguaje, desde ese momento fue más fácil realizar programas y de ahí su importancia en la historia de la programación. Por otra parte, su importancia en la actualidad radica en que de esta manera estamos trabajando directamente con el microprocesador y podemos optimizar nuestros códigos de manera manual. Adicionalmente, en este lenguaje se pueden realizar distintos programas que lenguajes de alto nivel no pueden realizar.
 
 :warning: **NOTA:** :warning: Ningún lenguaje ensamblador es igual. **Cada procesador** tiene sus instrucciones y sintaxis que lo caracteriza y diferencia de otros. Un procesador Intel **no tiene las mismas instrucciones** que un procesador AMD.
