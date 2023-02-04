@@ -44,7 +44,7 @@ El **silicio** y el **germanio** que son los materiales más utilizados para hac
 # 1.2 El procesador y sus registros internos.
 
 <p align="center">
-<img src = "https://user-images.githubusercontent.com/61950097/216461705-3e42d969-f974-4398-ad57-8311842a0004.png" width="600" height="450">
+<img src = "https://user-images.githubusercontent.com/61950097/216461705-3e42d969-f974-4398-ad57-8311842a0004.png" width="400" height="450">
 </p>
 
 ### Componentes principales de una computadora
