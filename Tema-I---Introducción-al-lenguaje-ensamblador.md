@@ -299,3 +299,165 @@ Entre las características principales de este modelo destaca también que son c
 * **LPDDR5:** LPDDR5 es la próxima generación de DRAM, que significa Low Power Double Data Rate Type 5. LPDDR5 es el sucesor de LPDDR4X y podrá proporcionar más datos a dispositivos con menor potencia. Se utiliza en muchos dispositivos electrónicos y en teléfonos inteligentes. LPDDR5 fue diseñado para optimizar la eficiencia, el consumo de energía y el rendimiento. La principal ventaja de esta nueva tecnología es que admite velocidades de datos de hasta 4266 MT/s.
 
 # 1.4 - El concepto de interrupciones
+
+Una interrupción es una situación especial que suspende la ejecución de un programa de modo que el sistema pueda realizar una acción para tratarla. Tal situación se da, por ejemplo, cuando un periférico requiere **la atención del procesador para realizar una operación de E/S.**
+
+Las interrupciones constituyen quizá el mecanismo más importante para la conexión del microcontrolador con el mundo exterior, sincronizando la ejecución de programas con acontecimientos externos.
+
+### Tipos de interrupciones
+
+* **Interrupciones de hardware:** Estas son asíncronas a la ejecución del procesador, es decir, se pueden producir en cualquier momento independientemente de lo que esté haciendo el CPU en ese momento. Son las generadas por dispositivos externos a la CPU, como
+por ejemplo un teclado, un mouse, un disco duro, etc.
+
+* **Interrupciones de software:** Son aquellas generadas por un programa en ejecución, como una excepción, una llamada a sistema, una interrupción programada, etc. Para generarlas, existen distintas instrucciones en el código máquina que permiten al programador producir una interrupción.
+
+* **Interrupciones de nivel alto:** Son aquellas con alta prioridad y se manejan de forma inmediata por la CPU.
+
+* **Interrupciones de nivel bajo:** Son aquellas con baja prioridad y se manejan en el orden en que se reciben.
+
+* **Interrupciones de servicio:** Son aquellas que proporcionan un servicio específico a la CPU, como la gestión del reloj o la entrada/salida de datos.
+
+* **Interrupciones de tiempo:** Son generadas por un reloj interno a la CPU para indicar que ha transcurrido un tiempo específico.
+
+### Sistemas de prioridad
+
+El sistema operativo necesita un mecanismo para priorizar las interrupciones y tratar primero las más urgentes. Para ello, existen varias alternativas:
+
+* **Interrupciones simultáneas:** No tienen por qué ocurrir de manera simultánea, sino que se refiere a que en un momento dado puede haber varias interrupciones activas.
+
+* **Interrupciones anidadas:** Mientras se está procesando una determinada rutina de servicio de interrupción sucede otra señal de interrupción.
+
+* **Inhibición de interrupciones:** Se deshabilitan las demás interrupciones mientras se está tratando una.
+
+### Determinación de la fuente que genera la interrupción.
+
+Hay distintas formas de identificar la fuente de una determinada interrupción.
+
+* **Polling:** el microprocesador comprueba de manera sistemática todos los dispositivos de manera que «busca» cuál de ellos fue el que solicitó la interrupción.
+
+* **Interrupciones vectorizadas:** Como ventajas podemos destacar que suele ser rápido, pero implica un alto costo en el hardware.
+
+* **Hardware paralelo:** se utiliza un registro de interrupción cuyos bits se controlan de forma independiente por las señales de petición de interrupción de cada periférico. Según la posición de cada bit en el registro, se establece la prioridad.
+
+### Ejemplos de interrupciones
+
+* int 01h-->un solo paso
+* int 02h-->interrupción no enmascarable
+* int 03h--> punto de interrupcion
+* int 04h-->desbordamiento
+* int 05h-->impresion de pantalla
+* int 08h-->Cronometro
+* int 15h-->Servicios del sistema
+* int 16h-->Funciones de entrada del teclado
+* int 18h-->Entrada con el Basic de Rom
+* int 19h-->Cargador ed arranque
+* int 1Ah-->Leer y establecer la hora
+* int 1Bh-->Obtener el control con una interrupción de teclado.
+* int 2oh-->Terminar un programa
+* int 33h->Funciones del ratón
+
+# 1.5 - Llamadas a servicios del sistema.
+
+Es el mecanismo usado por una aplicación para solicitar un servicio al sistema operativo. Las llamadas al sistema comúnmente usan una instrucción especial de la CPU que causa que el procesador transfiera el control a un código privilegiado. previamente especificado por el mismo código. Esto permite al código privilegiado especificar donde va a ser conectado así como el estado del procesador.
+
+Cuando una llamada al sistema es invocada, la ejecución del programa que invoca es interrumpida y sus datos son guardados, normalmente en su PCB (Bloque de Control de Proceso del inglés Process Control Block), para poder continuar ejecutándose luego. El procesador entonces comienza a ejecutar las instrucciones de código de alto nivel de privilegio, para realizar la tarea requerida. Cuando esta finaliza, se retorna al proceso original, y continúa su ejecución. El retorno al proceso demandante no obligatoriamente es inmediato, depende del tiempo de ejecución de la llamada al sistema y del algoritmo de planificación de CPU.
+
+### Llamadas al sistema no bloqueantes 
+Son aquellas llamadas en las que, si lo que se solicita no está disponible, el proceso no se queda bloqueado, sino que devuelven un valor especial indicando la condición de información no disponible.
+
+### Llamadas al sistema bloqueantes
+La aplicación se bloquea a la espera del resultado. Si un hilo hace una llamada bloqueante, todos los hilos se bloquearán. Si hace una llamada no bloqueante, los demás hilos podrán seguir ejecutando.
+
+Una llamada al sistema es un método o función que puede invocar un proceso para solicitar un cierto servicio al sistema operativo. Dado que los accesos a ciertos recursos del sistema requieren la ejecución de código en modo privilegiado, el sistema operativo ofrece un conjunto de métodos o funciones que el programa puede emplear para acceder a dichos recursos.
+
+## Tipos de llamadas al sistema
+
+### Control de procesos
+* terminar (end), abortar (abort).
+* cargar (load), ejecutar (execute).
+* crear procesos (create process o submit job), terminar procesos (terminate process).
+* fork: inicia un nuevo proceso.
+* exec: el programa se ejecuta.
+* obtener atributos del proceso (get process attributes), definir atributos del proceso (set process attributes).
+
+### Administración de archivos
+* crear archivos (create), borrar archivos (delete).
+* abrir (open), cerrar (close).
+* leer (read), escribir (write), reposicionar (reposition).
+* obtener atributos del archivo, definir atributos del archivo.
+
+### Administración de dispositivos
+* solicitar dispositivo (request), liberar dispositivo (release)
+* leer (read), escribir (write), reposicionar (reposition)
+* obtener atributos de dispositivo, definir atributos de dispositivo
+* conectar y desconectar dispositivos lógicamente.
+
+### Mantenimiento de la información
+* obtener la hora (time) o la fecha (date), definir la hora o la fecha
+* obtener datos del sistema, establecer datos del sistema
+* obtener los atributos de procesos, archivos o dispositivos
+* establecer los atributos de procesos, archivos o dispositivos
+
+### Comunicaciones
+* crear, eliminar conexiones de comunicación
+* enviar, recibir mensajes
+* transferir información de estado
+
+# 1.6 - Modos de direccionamiento.
+Los modos de direccionamiento asignan memoria RAM en porciones que pueden ser referenciadas individualmente para que la unidad central de procesamiento, o CPU, pueda determinar qué ubicación de memoria está siendo utilizada por una instrucción de la máquina. Se les llama modos de direccionamiento a las distintas formas de combinar los operandos según el acceso que se hace a memoria. Existen varios modos de direccionamiento en un procesador, cada uno de ellos tiene características distintas y es usado en diferentes situaciones. 
+
+### Direccionamiento implícito
+* Depende solamente de la instrucción, es decir, la instrucción no lleva parámetros.
+* Particularmente en instrucciones que no accesan memoria, o bien que tienen una forma específica de accesarla.
+* Ejemplos: **PUSHF, POPF, NOP.**
+
+### Modo registro
+* Usa solamente registros como operandos
+* Es el más rápido, pues minimiza los recursos necesarios (toda la información fluye dentro del EU del CPU)
+* Ejemplo: **MOV AX, BX.**
+
+### Modo inmediato
+* Tiene dos operandos: un registro y una constante que se usa por su valor.
+* El valor constante no se tiene que buscar en memoria, pues ya se obtuvo al hacer el “fetch” de la instrucción.
+* Ejemplo: **MOV AH, 9**
+
+### Modo directo
+* Uno de los operandos involucra una localidad específica de memoria
+* El valor constante se tiene que buscar en memoria, en la localidad especificada.
+* Es más lento que los anteriores, pero es el más rápido para ir a memoria, pues ya “sabe” la localidad, la toma de la instrucción y no la tiene que calcular.
+* Ejemplo: MOV AH, [0000]
+
+### Modo indirecto
+* Se usan los registros SI, DI como apuntadores.
+* El operando indica una localidad de memoria, cuya dirección (sólo la parte desplazamiento) está en SI o DI.
+* Es más lento que los anteriores, pues tiene que “calcular” la localidad.
+* Ejemplos: MOV AL, [SI]
+
+### Modo indexado de base
+Formato: [ BX o BP + SI o DI (opcionales) + constante (opcional) ]
+BX o BP indica una localidad base de la memoria
+* A partir de BX o BP, se puede tener un desplazamiento variable y uno constante
+* La diferencia es el segmento sobre el que trabajan por defecto:
+* BX por defecto en el segmento de datos
+* BP por defecto en el segmento de pila.
+
+Ejemplos:
+* MOV AX, [BX]
+* MOV DX, [BX+2]
+* MOV CX, [BX+DI]
+* MOV DL, [BX+SI+3]
+
+### Absoluto
+El campo de operando contiene una dirección en memoria, en la que se encuentra la instrucción. Y no se cancela.
+
+### Indirecto recursivo
+Unos pocos sistemas como el PDP-6 o el PDP-10 tenían la posibilidad de direccionamiento indirecto recursivo. Tal dirección de memoria indirecta tenía un campo de registro para indexación y posiblemente un otro bit indirecto, de modo que el proceso de direccionamiento indirecto con indexación podría teóricamente repetirse cualquier número de veces hasta que se encontrara una dirección sin un bit indirecto en la cadena.
+
+### Indirecto mediante registros
+El campo de operando de la instrucción contiene un identificador de registro en el que se encuentra la dirección efectiva del operando. El control localiza la instrucción de la memoria y utiliza su parte de dirección para acceder a la memoria de nuevo para leer una dirección efectiva. Unos pocos modos de direccionamiento requieren que el campo de dirección de la instrucción sea sumado al control de un registro especificado en el procesador. La dirección efectiva en este modo se obtiene del siguiente cálculo: Dir. efectiva = Dir. de la parte de la instrucción + Contenido del registro del procesador.
+
+### De desplazamiento
+Combina el modo directo e indirecto mediante registros.
+
+### De pila
+Se utiliza cuando el operando está en memoria y en la cabecera de la pila. Este direccionamiento se basa en las estructuras denominadas Pila (tipo LIFO), las cuales están marcados por el fondo de la pila y el puntero de pila (*SP). El puntero de pila apunta a la última posición ocupada. Así, como puntero de direccionamiento usaremos el SP. El desplazamiento más el valor del SP nos dará la dirección del objeto al que queramos hacer referencia. En ocasiones, si no existe C. de desplazamiento solo se trabajará con la cima de la pila.
