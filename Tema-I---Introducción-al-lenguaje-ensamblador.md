@@ -127,7 +127,7 @@ En el mercado actual, los líderes en procesadores son **Intel y AMD.** Ambas em
 
 ### Evolución de los transistores.
 
-El transistor fue inventado en 1947, fue construido por **William Shockley**, **John Bardeen** y **Walter H. Brattain** en 1947, trabajaba como un tubo de vacío que permitía amplificar pequeñas corrientes eléctricas de una manera muy simple.
+El transistor fue inventado en 1947, construido por **William Shockley**, **John Bardeen** y **Walter H. Brattain** en 1947, trabajaba como un tubo de vacío que permitía amplificar pequeñas corrientes eléctricas de una manera muy simple.
 
 Los científicos hicieron primero un sánduche de materiales semiconductores y luego aplicaron una pequeña corriente, o flujo de electrones, en su región media (llamada base). La corriente alteraba las propiedades de conductividad del material y permitía que un número relativamente grande de electrones fluyera entre las capas externas del semiconductor (llamadas emisor y colector). Rápidamente se convirtió en un componente clave en la electrónica. 
 
@@ -144,3 +144,158 @@ A medida que la tecnología avanzó, los flip-flops y las compuertas lógicas se
 <p align="center">
 <img src = "https://user-images.githubusercontent.com/61950097/216794800-1077c919-8ab5-48c3-a905-36b8da62c571.png" width="650" height="250">
 </p> 
+
+### Zoom al CPU
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/216461705-3e42d969-f974-4398-ad57-8311842a0004.png" width="600" height="400">
+</p>
+
+Para comprender un poco mejor el CPU y su funcionamiento, es necesario que hagamos un zoom para poder analizar lo que la compone junto con sus partes principales. Esta información complementa lo que habíamos visto previamente del CPU en esta wiki. Por ello, a continuación se presentan las partes principales de un CPU:
+
+* **Arquitectura de la CPU:** La arquitectura de la CPU es un conjunto de componentes y reglas que definen la forma en la que trabaja la CPU. Básicamente esto define como debe de funcionar, como comunicarse con el resto de los componentes, como procesar datos, como almacenar datos, etc. A lo largo de la historia han surgido diversas arquitecturas importantes, no obstante, estas se analizaran más adelante en esta wiki.
+
+* **Unidades de ejecución:** Son componentes internos de la CPU. Las unidades de ejecución se encargan de realizas tareas específicas en el procesamiento de los datos y la ejecución de instrucciones además de que llevan a cabo operaciones matemáticas y lógicas para realizar cálculos y tomar decisiones, dentro de estas unidades de ejecución se encuentra la ALU (Unidad Aritmética Lógica).
+
+* **Registros:** Son pequeñas áreas de memoria en el CPU, se utilizan para almacenar y transferir datos. Se caracterizan por ser más rápidos que la memoria principal, son usados para almacenar datos que son utilizados de manera frecuente para el procesamiento de datos y ejecución de instrucciones. Sus tipos serán analizados más adelante en esta wiki.
+
+* **Buses de datos:** Son canales de comunicación de un sistema, estos canales son los que permiten que haya una comunicación e intercambio de datos entre los diferentes componentes que conforman el CPU en el cual se encargan de transferir la información entre el CPU, el disco duro/los duros, la tarjeta gráfica, etc. 
+
+* **Unit Control:** También conocida como Unidad de Control, es otro componente interno de la CPU. Su tarea, tal y como lo podemos intuir por su nombre, es controlar y coordinar el procesamiento de datos y la ejecución de instrucciones. 
+
+Entre sus distintas tareas podemos ver que es quien se encarga de **interpretar** las instrucciones del programa así como también determina el **cómo** deben de ser procesadas y ejecutadas. Además de esta tarea de interprete, la Unidad de Control se encarga de generar señales de control para realizar las operaciones requeridas y controla el acceso a la memoria y los registros.
+
+
+* **Cache:** La cache es una pequeña área de memoria en el CPU que se utiliza para guardar la información de programas e instrucciones que se utilizan de manera frecuente. Su propósito de utilización es el **reducir** el tiempo de acceso a la memoria así como también incrementar el rendimiento de nuestro CPU. Cuando se necesita acceder a información o instrucciones, la CPU primero revisa la memoria cache, de no ser así procederá a checar en la memoria principal. En una computadora, podemos encontrar la cache de **nivel 1, nivel 2 y L3 (L1, L2, L3).** Cada una de ellas **se caracteriza por tener cierto tamaño y velocidad** siendo la más rápida pero la más pequeña la L1.
+
+### Arquitecturas computacionales a lo largo de la historia.
+
+* **Arquitectura de Von Neumann:** También conocida como **modelo de Von Neumann** o **arquitectura Princeton** es una arquitectura de computadoras basada en la descrita en **1945** por el matemático y físico **John von Neumann**. Fue la primera arquitectura formal y se utiliza como modelo básico en la mayoría de las computadoras modernas. Su diagrama se puede apreciar a continuación, donde podemos ver que esta arquitectura se caracteriza por tener una memoria principal, una unidad E/S y un CPU.
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/217032383-0a70764a-8eba-4673-adac-923204f95287.png" width="600" height="400">
+</p>
+
+* **Arquitectura Harvard:** Es una variante de la arquitectura de Von Neumann que surgió en la década de **1950** bajo el liderazgo de **Howard Aiken**, se diferencia de ella en que tiene dos buses separados para direcciones y datos permitiendo de esta manera una mayor eficiencia de la memoria y por ende, también de la ejecución de las instrucciones. En la actualidad, la mayoría de los procesadores implementan esto por motivos de rendimiento. En la siguiente imagen podemos apreciar un diagrama de esta arquitectura. 
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/217035069-2d8b8f4f-8636-49d8-8abd-6e6776ee6c5a.png" width="600" height="400">
+</p>
+
+* **Tercera generación de computadoras:** Sucediendo en los años 1960 a 1970, en estos años se introdujeron **los primeros circuitos integrados** y las computadoras comenzar a utilizar sistemas operativos. Los circuitos integrados combinaban varios componentes electronicos como **transistores, condensadores, entre otros.** Estos circuitos superaban a los tubos de vacio y a los transistores, tanto en costo como en rendimiento. Esto se ha seguido usando hasta la generación actual.
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/217036230-e5c20717-f381-439e-a163-9ce8e344286d.png" width="600" height="400">
+</p>
+
+* **Arquitectura CISC:** Complex Instruction Set Computer (CISC) o en español, Computadora de Conjunto de Instrucciones Complejas es una arquitectura que como su nombre lo indica, usa un conjunto complejo de instrucciones para mejorar la facilidad de programación y la realización de múltiples tareas a la vez. Fue muy popular en los años 60's y 70's. 
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/217037693-55552159-087f-43da-8f64-887853659aaa.png" width="400" height="400">
+</p>
+
+* **Arquitectura RISC:** Reduced Instruction Set Computer (RISC) o en español, Computadora de Conjunto de Instrucciones Reducidas es una arquitectura de computadoras que surgio en la decada de los 80's, se caracteriza por tener un conjunto reducido de instrucciones (tal como su nombre lo indica) para de esta manera mejorar la velocidad y eficiencia de la CPU. Es utilizada en muchos procesadores de la época moderna.
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/217043743-935f261e-1a97-43f5-8a02-6b776ecf5ed2.png" width="400" height="400">
+</p>
+
+* **Arquitectura VLIW:** Very Long Instruction Word (VLIW) o en español, Palabra de Instrucción Muy Larga es una arquitectura de computadora que implementa una forma de paralelismo a nivel de instrucción. Se caracteriza por poseer una instrucción muy larga que contiene información sobre **múltiples operaciones**. Las ventajas de esta arquitectura es que simplifican bastante la arquitectura y pueden operar con menor potencia y menor consumo.
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/217046943-99ef4299-8f73-46f3-bca7-efde12f4ff93.png" width="600" height="400">
+</p>
+
+
+* **Arquitectura EPIC:** Explicitly Parallel Instruction Computing (EPIC) o en español, Procesamiento de Instrucciones Explícitamente en Paralelo es una arquitectura de procesador que como su nombre lo indica, se enfoca en la **paralelización explícita** de instrucciones. Su objetivo era aumentar la capacidad de los microprocesadores para ejecutar instrucciones de software en paralelo mediante el uso del compilador. Fue utilizado por Intel y HP para el desarrollo de la arquitectura de Intel IA-64 y se ha implementado en la línea de procesadores de servidor Intel Itanium e Itanium 2. 
+
+* **Arquitectura x86:** Esta arquitectura se utiliza en la mayoría de las computadoras personales y está detrás de la mayoría de los sistemas computacionales del mundo, se ha vuelto muy popular debido a su compatibilidad con una amplia gama de software. Es una familia de instrucciones de procesamiento agrupadas en un conjunto que se le conoce como arquitectura. Fue desarrollada por Intel a finales de los años 70 basándose en el microprocesador 8086 y el 8088.
+
+A partir de su introducción al mercado, comenzó a ser el estándar para la fabricación de CPU, pues permite generar conjuntos de instrucciones más amplios y complejos. Un CPU x86 moderno realiza cómputos de 64 bits. Es decir, estos almacenan piezas de datos en 64 bits, lo cual dobla la capacidad de 32 bit y triplica la de uno de 16 bit. 
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/217049055-46c83827-4ae9-4bb3-89a2-ccb5bd1b4c4c.png" width="600" height="400">
+</p>
+
+### Tipos de unidades de ejecución
+* **Unidad Aritmética Lógica (ALU):** La ALU es quien se encarga de realizar cálculos matemáticos y lógicos como sumas, restas, multiplicaciones, divisiones, comparaciones, AND, OR y NOT. 
+
+* **Unidad de Control:** Es la responsable de la gestión de los procesos en la computadora. Controla el flujo de información, dirige la ejecución de las instrucciones de las demás unidades y gestiona los accesos a la memoria del sistema.
+
+* **FPU (Floating Point Unit):** Es una unidad de ejecución especializada en el cálculo de números con punto flotante, lo que la hace adecuada para aplicaciones científicas y de ingeniería.
+
+* **SIMD (Single Instruction, Multiple Data):** Es una unidad de ejecución que permite realizar la misma operación en múltiples datos de una sola vez, lo que la hace adecuada para aplicaciones gráficas y de procesamiento de imágenes.
+
+### Tipos de registros de una computadora
+
+* **Registro de Programa Contador:** Este registro se encarga de almacenar la dirección de la siguiente instrucción a ejecutar.
+
+* **Registro de operando:** Tal y como su nombre lo indica, este registro almacena los datos y operandos que se utilizan en las operaciones matemáticas y lógica.
+
+* **Registro de Acumulador:** Este registro es el responsable de almacenar el resultado de una operación matemática.
+
+* **Registro de Instrucción:** Este registro almacena la instrucción **que se está ejecutando en un momento dado** contrario al registro de programa contador que almacena la **próxima** en ser ejecutada.
+
+* **Registro de control:** Almacena información sobre el estado del procesador y se utilizan para controlar el flujo de datos y la ejecución de instrucciones.
+
+* **Registro de Propósito General:** Estos registros se utilizan para almacenar valores intermedios durante el procesamiento de una instrucción y pueden ser usados para diferentes propósitos.
+
+* **Registro de Estado:** Almacena información sobre el estado de la CPU, como la dirección de la última instrucción ejecutada, el resultado de una operación, etc.
+
+* **Registro de banderas:** Es un registro especial que contiene un
+conjunto de bits que representan diferentes estados o banderas. Cada
+bandera representa un estado diferente y se usa para controlar el flujo de ejecución de las instrucciones. Algunos de los estados que pueden ser representados por las banderas incluyen el estado de resultado de una operación aritmética, el estado de desbordamiento, el estado de igualdad, etc. Estas banderas son usadas por la unidad de control para tomar decisiones sobre el flujo de ejecución.
+
+* **Registros de segmento:** Almacenan información sobre la memoria y se utilizan para dividir la memoria en segmentos y proteger los datos y las instrucciones de un programa de otras partes de la memoria.
+
+* **Registros de segmento de pila:** Almacenan información sobre la pila, que es una estructura de datos que se utiliza para almacenar y acceder a los valores que se utilizan en la ejecución de un programa.
+
+* **Registro de interrupción:** Es un registro especial en un procesador que almacena la dirección de una rutina de interrupción. Es usado por la unidad de control para determinar dónde saltar cuando se produce una interrupción, para poder ejecutar la rutina correspondiente. Esta rutina puede ser llamada por el hardware o el software para manejar eventos específicos, como entrada de datos, errores de sistema, o eventos de tiempo. El registro de interrupción es un componente clave en la gestión de interrupciones en un sistema informático.
+
+### Tipos de buses de datos
+
+* **Bus de Datos:** Se utiliza para transferir datos entre la memoria y  el procesador.
+
+* **Bus de Direcciones:** Se utiliza para transferir la dirección de la memoria donde se encuentran los datos que se están solicitando entre el procesador y la memoria.
+
+* **Bus de Control:** Se utiliza para transferir información de control como señales de lectura y escritura, entre el procesador y los demás componentes de la computadora.
+
+* **Bus PCI:** Se utiliza para conectar dispositivos externos a la computadora como tarjetas de video, tarjetas de sonido, etc.
+
+* **Bus USB:** Este bus se utiliza para conectar dispositivos externos a la computadora, como teclados, ratones, dispositivos de almacenamiento y otros dispositivos
+
+# 1.3 - Memoria RAM
+
+La memoria RAM (Random Access Memory), también conocida como memoria de acceso aleatorio, es un tipo de memoria de acceso aleatorio que se utiliza en computadoras para almacenar datos y programas en uso. Con ser de acceso aleatorio se refiere a al tipo de almacenamiento de datos que permite que se pueda acceder a los datos almacenados en cualquier orden y no en secuencia como los discos, cintas magnéticas, etc.
+
+Se caracteriza por ser una **memoria volátil** lo que significa que sus contenidos se eliminan cuando se apaga la computadora. La RAM destaca entre las demás formas de memora por ser más rápida, permitiendo de esta forma acceder rápidamente a los datos y programas. 
+
+### Tipos de memoria RAM
+
+* **SRAM:** Acrónimo de Static Random Access Memory (Memoria Estática de Acceso Aleatorio), designa un tipo de memoria que se sustenta en semiconductores y capaz de mantener los datos sin necesidad de circuitos de refrescamiento, siempre y cuando se mantenga alimentada. De este tipo son las memorias NVRAM (Non-volatile Random Access Memory, o RAM no volátil) y MRAM (Magnetoresistive Random Access Memory, o RAM magnética).
+
+* **DRAM:** Acrónimo de Dynamic Random Access Memory (Memoria Dinámica de Acceso Aleatorio), basa su tecnología en condensadores, que al perder carga progresivamente, requieren de un circuido de refresco que revisa su carga y la repone. Fue inventada a finales de 1960 y es el tipo más empleado actualmente, pues permite crear módulos de enorme densidad de posiciones y alta velocidad de recuperación. De este tipo son las memorias DRAM Asincrónica y SDRAM (Synchronous Dynamic Random Access Memory, o DRAM sincrónica).
+
+* **SDRAM*:* Synchronous Dynamic RAM (Memoria Sincrónica Dinámica de Acceso Aleatorio), se trata de un modelo más desarrollado que la tradicional DRAM. Su principal novedad es que incluye un reloj interno que permite realizar órdenes de lectura sin haber terminado de procesar una de escritura. De esta forma, se pueden ejecutar varias órdenes de forma simultánea. Se llevan comercializando desde 1993.
+
+
+* **DDR SDRAM** Double Data Rate Synchronous RAM, Son las memorias que se utilizan en la actualidad. A pesar de que hay varias versiones en función de sus velocidades, todas son del mismo tipo, síncrono.
+
+Su principal característica es que permiten la transferencia de información mediante dos canales distintos de forma simultánea en un mismo ciclo de reloj, por ello reciben el nombre de Double Data (DD).
+
+Entre las características principales de este modelo destaca también que son capaces de transferir 2 bits por cada ciclo de reloj y unas frecuencias de reloj internas de entre 100 y 200 MHz.
+
+
+* **DDR2 SDRAM:** Este modelo es capaz de transferir el doble de bits por cada ciclo de reloj, de 2 a 4 y una frecuencia de reloj interna de 100 a 300 MHz. Es una version mejorada de la DDR SDRAM.
+
+
+* **DDR3 SDRAM:** En este modelo se aumenta la eficiencia energética del componente, con un voltaje de 1,5 frente al 1,8 de la DDR2 y 2,5 de la DDR. Además de esto, su frecuencia de reloj puede ir desde los 100 hasta los 350 MHz. Es una versión mejorada de la DDR2 SDRAM.
+
+
+* **DDR4 SDRAM:** Este modelo mejora aún más la eficiencia energética, reduciendo a 1,3 voltios su consumo. Además, incrementan la frecuencia de reloj desde los 200 hasta los 533 MHz. Es la memoria RAM más utilizada para computadoras comerciales.
+
+* **DDR5 SDRAM:** DDR5 es la quinta generación de memoria de acceso aleatorio dinámico síncrono de velocidad de datos doble, también conocida como DDR5 SDRAM. La DDR5 está diseñada con nuevas características para un mayor rendimiento, menor consumo de energía y una integridad de datos más sólida para la próxima década de informática. DDR5 debutó en 2021. DDR5 debuta a 4800MT/s*, mientras que la DDR4 alcanza un máximo de 3200MT/s, un aumento del 50% en el ancho de banda. De acuerdo con los lanzamientos de la plataforma informática, DDR5 ha planificado aumentos de rendimiento que se escalarán a 6400MT/s.
+
+* **LPDDR5:** LPDDR5 es la próxima generación de DRAM, que significa Low Power Double Data Rate Type 5. LPDDR5 es el sucesor de LPDDR4X y podrá proporcionar más datos a dispositivos con menor potencia. Se utiliza en muchos dispositivos electrónicos y en teléfonos inteligentes. LPDDR5 fue diseñado para optimizar la eficiencia, el consumo de energía y el rendimiento. La principal ventaja de esta nueva tecnología es que admite velocidades de datos de hasta 4266 MT/s.
+
+# 1.4 - El concepto de interrupciones
