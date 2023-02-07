@@ -482,5 +482,34 @@ Listado. - Nombre del archivo de listado de ensamblado.
 cross. Es un archivo de referencias cruzadas.  
 Objeto. - Es el nombre para el archivo .OBJ Ejecutable. - Nombre del archivo .EXE Mapa. - Nombre del archivo mapa Librería. - Nombre del archivo biblioteca de rutinas
 
-* **Ejecución**
-Para la ejecución del programa simplemente basta teclear su nombre en el prompt de MS-DOS y teclear ENTER. Con esto el programa será cargado en memoria y el sistema procederá a ejecutarlo. 
+* **Ejecución:** Para la ejecución del programa simplemente basta teclear su nombre en el prompt de MS-DOS y teclear ENTER. Con esto el programa será cargado en memoria y el sistema procederá a ejecutarlo. 
+
+* **Ligado: el código objeto generado en la etapa de ensamblado
+se combina con otros archivos objeto y bibliotecas para crear un programa ejecutable completo. El ligador resuelve las referencias externas, como las llamadas a funciones de bibliotecas, y las reemplaza con los valores correctos. También agrupa los archivos objeto en secciones y asigna direcciones a cada una para crear un archivo ejecutable completo** 
+
+###Tipos de ensambladores
+* **Ensamblador de bajo nivel:** : Este tipo de ensamblador trabaja directamente con el código máquina y es más rápido y eficiente en términos de recursos que los ensambladores de alto nivel. Sin embargo, requieren más conocimiento y habilidades técnicas para utilizarlos. 
+
+* **Ensamblador de nivel medio: Es un tipo de ensamblador que utiliza una
+sintaxis más cercana al lenguaje de programación de alto nivel. Este tipo de ensamblador permite al programador escribir código en una sintaxis más fácil de leer y entender, sin embargo, los programas generados por el ensamblador de nivel medio aún deben ser traducidos a una representación binaria antes de ser ejecutados por la CPU.
+
+* **Ensamblador de alto nivel:** Este tipo de ensamblador proporciona una sintaxis más fácil de leer y escribir que los ensambladores de bajo nivel, lo que los hace más accesibles para programadores que no tienen un conocimiento profundo de la arquitectura de la computadora. Sin embargo, estos ensambladores suelen ser más lentos y requieren más recursos que los ensambladores de bajo nivel.
+
+* **Ensamblador Cruzado:** El primer tipo de ensamblador permite el soporte de medios físicos tales como periféricos de entrada y salida. Es utilizado principalmente en el desarrollo de programación para sistemas específicos.
+
+* **Ensamblador Residente:** Este tipo de ensambladores permanecen en la memoria de la computadora, y solamente se cargan para permitir la ejecución del programa objeto producido. Este tipo de ensamblador es el más usado para la ingeniería de sistemas de control más pequeños.
+
+* **Macroensambladores:** Este tipo específico de ensamblador permite el uso de macroinstrucciones. Son aplicaciones, muchas veces de gran tamaño, que tienen la particularidad de no permanecer en memoria una vez que se ha terminado de generar el código objeto.
+
+* **Microensambladores:** Este tipo de ensambladores le proporciona al interprete instrucciones precisas de cómo debe llevar a cabo la CPU una determinada tarea.
+
+* **Ensambladores de una fase:** Los ensambladores de una fase tienen la particularidad de leer una línea de programa fuente, traducirla directamente y producir una instrucción en lenguaje máquina por vez. Este tipo de ensambladores son sencillos de utilizar, y además brindan como beneficio ocupar poco espacio en memoria.
+
+* **Ensambladores de dos fases:** Es el tipo de ensamblador más usado en la actualidad. Su nombre se debe a que todo el proceso de traducción y ejecución se lleva a cabo en dos etapas. En la primera de ellas el ensamblador analiza el código fuente y lo construyen en una tabla de símbolos. En la segunda etapa, se vuelve a analizar el código fuente del programa ya para traducirlo.
+
+### Tipos de ligado:
+* **Ligadores estáticos:** Son aquellos que crean un archivo ejecutable independiente que contiene todas las secciones necesarias y los recursos necesarios para su ejecución. Este archivo ejecutable puede ser ejecutado en cualquier sistema que cumpla con los requisitos necesarios, sin la necesidad de ningún otro archivo o biblioteca. Un ejemplo de ligador estático es el comando "ld" en Linux.
+
+* **Ligadores dinámicos:** Son aquellos que crean un archivo ejecutable que depende de bibliotecas externas para su ejecución. El archivo ejecutable contiene las direcciones de las bibliotecas requeridas, pero no las incluye directamente. Al momento de la ejecución, el sistema operativo busca y carga las bibliotecas necesarias antes de ejecutar el archivo ejecutable. Un ejemplo de ligador dinámico es el "dynamic linker" en Linux y el "loader" en Windows.
+
+# 1.8 - Desplegado de mensajes en el monitor
