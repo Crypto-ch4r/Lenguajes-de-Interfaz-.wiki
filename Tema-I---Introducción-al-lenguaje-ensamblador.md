@@ -487,7 +487,7 @@ Objeto. - Es el nombre para el archivo .OBJ Ejecutable. - Nombre del archivo .EX
 * **Ligado: el código objeto generado en la etapa de ensamblado
 se combina con otros archivos objeto y bibliotecas para crear un programa ejecutable completo. El ligador resuelve las referencias externas, como las llamadas a funciones de bibliotecas, y las reemplaza con los valores correctos. También agrupa los archivos objeto en secciones y asigna direcciones a cada una para crear un archivo ejecutable completo** 
 
-###Tipos de ensambladores
+### Tipos de ensambladores
 * **Ensamblador de bajo nivel:** : Este tipo de ensamblador trabaja directamente con el código máquina y es más rápido y eficiente en términos de recursos que los ensambladores de alto nivel. Sin embargo, requieren más conocimiento y habilidades técnicas para utilizarlos. 
 
 * **Ensamblador de nivel medio: Es un tipo de ensamblador que utiliza una
@@ -513,3 +513,88 @@ sintaxis más cercana al lenguaje de programación de alto nivel. Este tipo de e
 * **Ligadores dinámicos:** Son aquellos que crean un archivo ejecutable que depende de bibliotecas externas para su ejecución. El archivo ejecutable contiene las direcciones de las bibliotecas requeridas, pero no las incluye directamente. Al momento de la ejecución, el sistema operativo busca y carga las bibliotecas necesarias antes de ejecutar el archivo ejecutable. Un ejemplo de ligador dinámico es el "dynamic linker" en Linux y el "loader" en Windows.
 
 # 1.8 - Desplegado de mensajes en el monitor
+
+Todos los gráficos y el texto que se muestran en el monitor se escriben en la RAM de visualización de vídeo, para después enviarlos al monitor mediante el controlador de vídeo. El controlador de vídeo es en sí un microprocesador de propósito especial, que libera a la CPU principal del trabajo de controlar el hardware de vídeo. Un monitor de pantalla de cristal líquido (LCD) digital directo recibe un flujo de bits digitales directamente desde el controlador de vídeo, y no requiere del barrido de trama.
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/217589437-57354be0-66b6-4e66-ad7e-3fb93cf9e903.png" width="500" height="350">
+</p>
+
+En este momento, podemos comenzar a escribir las verdaderas instrucciones que le indicarán a la computadora que mensaje y como lo va a desplegar. Iniciaremos primeramente por borrar la pantalla. Esto se puede realizar de muy diversas formas, aquí lo haremos usando el BIOS, el cual es un microchip que se encuentra dentro de toda PC y controla las funciones básicas de entrada y salida (Basic Input Output System). 
+
+Lo que haremos es decirle al chip "¡Hey! dime en qué modo está trabajando la tarjeta de video", cuando obtengamos la respuesta le diremos: 
+"Dile a la tarjeta de video que deje de trabajar en ese modo y que comience a trabajar en el modo de video que me diste".
+
+Una instrucción rara, pues lo que le estamos ordenando es que deje de trabajar en el modo en el que está trabajando !y que comience a trabajar en ese mismo modo! Así se lo decimos en su propio lenguaje: principio: mov ah, 0fh int 10h mov ah, 0 int 10h .
+
+Lo primero que vemos es una "etiqueta", con ella le damos nombre a un punto dentro del código, si más tarde dentro del programa deseamos repetir esta parte del código solo tenemos que decir "salta a 'principio'" y ya está. 
+
+El primer grupo de instrucciones después de la etiqueta le dicen al BIOS que obtenga la modalidad en la que está trabajando el video. Aquí vemos por primera vez una interrupción (int 10h). Las interrupciones son funciones ya incorporadas dentro del BIOS y del sistema operativo MS-DOS que realizan tareas comunes como leer del disco, mostrar un mensaje en el monitor, o ¡borrar la pantalla!. Enseguida, mediante una función de la interrupción 10h, le decimos que cambie a la misma modalidad de video. Bueno, ahora que la pantalla está limpia, podemos mostrar nuestro mensaje en el monitor. Aquí está el código: lea dx, mensaje_a_mostrar mov ah, 9h int 21h Con la primera instrucción le decimos al procesador "Carga en el registro DX, la dirección de memoria de la variable llamada 'mensaje_a_mostrar'".
+
+ Enseguida le decimos que la despliegue en pantalla con la función 9h de la interrupción 21h. Nuestra tarea está terminada, así que digamosle a la computadora que no hay más instrucciones que procesar. int 20h Las instrucciones están terminadas, pero todavía tenemos que decirle a la computadora que valor va a tener la variable 'mensaje_a_mostrar'. mensaje_a_mostrar db "¡Hola Mundo!$",0 El signo de pesos al final de la cadena, es necesario para que el sistema operativo sepa en donde se acaba la cadena (una cadena es un grupo de caracteres) que va a desplegar. 
+
+Una vez que terminamos con las instrucciones y valores para la máquina, hay que marcar el archivo para que el compilador sepa que ya terminamos de darle instrucciones a la máquina. CODE ENDS end principio ¡Al fin! ¡Llegamos al final! Aquí está el código fuente completo: 
+
+~~~
+CODE SEGMENT
+
+ASSUME CS:CODE, DS:CODE, SS:CODE, ES:CODE
+ORG 100h 
+principio: 
+mov ah, 0Fh 
+rar db 
+"¡Hola Mundo!$",0
+ CODE ENDS 
+end principio
+~~~
+
+## NASM Assembler
+
+NASM es un acrónimo de Netwide Assembler, es un ensamblador libre y de código abierto utilizado para crear programas en lenguaje ensamblador en sistemas operativos como Linux y Windows. NASM es compatible con una amplia gama de arquitecturas de CPU, incluyendo x86, x86-64 y ARM, y ofrece una amplia gama de características, como la resolución de enlaces y la generación de código binario portable.
+
+El NASM fue escrito originalmente por Simón Tatham con ayuda de Julián Hall, y actualmente es desarrollado por un pequeño equipo en GitHub que le hace mantenimiento. Fue lanzado originalmente bajo su propia licencia, pero más adelante fue cambiada por la licencia GNU Lesser General Public License, seguido de un número de problemas políticos causado por la selección de la licencia. Por lo que finalmente fue cambiada por la Licencia BSD simplificada.
+
+### Características
+* Puede generar varios formatos binarios en cualquier máquina, incluyendo COFF (y el ligeramente diferente formato Portable Executable usado por Microsoft Windows), el a.out, ELF, Mach-O, y el formato binario nativo Minix. 
+* El NASM define su propio formato binario, RDOFF, que es usado actualmente solamente por el proyecto del sistema operativo RadiOS.
+* La variedad de formatos de la salida permite a uno portar los programas a virtualmente cualquier sistema operativo x86. 
+* Puede crear archivos binarios planos, usables para escribir Gestores de arranque, imágenes ROM, y varias facetas del desarrollo sistemas operativos.
+* Puede correr en plataformas diferentes del x86, como SPARC y PowerPC, aunque no puede producir programas usables por esas máquinas.
+* Usa la tradicional sintaxis de Intel para el lenguaje ensamblador x86, mientras que otros ensambladores libres, como el ensamblador del GNU (GAS), utilizan la sintaxis de AT&T. 
+* Evita características como la generación automática de sobreescritura (override) de segmentos y la relacionada directiva ASSUME usada por el MASM y los ensambladores compatibles, pues estas pueden ser a menudo confusas. 
+
+### Componentes de un programa hecho en NASM
+
+* **Sección de definición de sección:** En esta sección se definen las secciones de memoria en las que se guardarán los datos y código.
+Sección de directivas: En esta sección se establecen las directivas que el ensamblador utilizará para el ensamblado.
+
+* **Sección de datos:** En esta sección se declaran las variables y se definen los valores iniciales de las mismas.
+
+* **Sección de código:** En esta sección se escriben las instrucciones en lenguaje ensamblador.
+
+* **Sección de etiquetas:** En esta sección se pueden definir etiquetas que hacen referencia a direcciones específicas en el código o en los datos.
+
+Por ejemplo: 
+~~~
+main
+{
+int x;
+x = 8;
+printf x;
+}
+~~~
+
+~~~
+segment .bss
+_x resd 1
+segment .text
+global main
+extern print_int, print_endofline
+main:
+mov dword [_x], 8
+push dword [_x]
+call print_int
+add esp, 4
+call print_endofline
+ret
+~~~
