@@ -131,6 +131,10 @@ El transistor fue inventado en 1947, construido por **William Shockley**, **John
 
 Los científicos hicieron primero un sánduche de materiales semiconductores y luego aplicaron una pequeña corriente, o flujo de electrones, en su región media (llamada base). La corriente alteraba las propiedades de conductividad del material y permitía que un número relativamente grande de electrones fluyera entre las capas externas del semiconductor (llamadas emisor y colector). Rápidamente se convirtió en un componente clave en la electrónica. 
 
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/217595739-db0a1ba4-7af7-4aae-8882-be7483182fc3.png" width="350" height="350">
+</p>
+
 Por un precio relativamente bajo, los transistores hacían su trabajo **sin el calor, tamaño y desgaste de energía de los tubos de vacío.** Los tres físicos de Bell **ganaron el Premio Nobel por su descubrimiento en 1956.** En un principio, los transistores se utilizaron en aplicaciones de **amplificación y conmutación**, pero pronto se descubrió que también podían ser usados para crear circuitos lógicos básicos. 
 
 A partir de ahí, los ingenieros electrónicos comenzaron a desarrollar compuertas lógicas basadas en transistores. Las **compuertas lógicas son elementos básicos que pueden realizar operaciones lógicas**, como la negación (NOT), la conjunción (AND) y la disyunción (OR), utilizando señales eléctricas. Estas compuertas lógicas se combinaron para crear circuitos más complejos, como los flip-flops, que son dispositivos de memoria digital básicos que pueden mantener un bit de información. 
@@ -269,6 +273,10 @@ bandera representa un estado diferente y se usa para controlar el flujo de ejecu
 La memoria RAM (Random Access Memory), también conocida como memoria de acceso aleatorio, es un tipo de memoria de acceso aleatorio que se utiliza en computadoras para almacenar datos y programas en uso. Con ser de acceso aleatorio se refiere a al tipo de almacenamiento de datos que permite que se pueda acceder a los datos almacenados en cualquier orden y no en secuencia como los discos, cintas magnéticas, etc.
 
 Se caracteriza por ser una **memoria volátil** lo que significa que sus contenidos se eliminan cuando se apaga la computadora. La RAM destaca entre las demás formas de memora por ser más rápida, permitiendo de esta forma acceder rápidamente a los datos y programas. 
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/217596483-9a2c7a91-499f-4245-ae36-a924255c1e54.png" width="400" height="250">
+</p>
 
 ### Tipos de memoria RAM
 
