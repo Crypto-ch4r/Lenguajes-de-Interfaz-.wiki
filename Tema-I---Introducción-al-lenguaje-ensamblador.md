@@ -606,3 +606,64 @@ add esp, 4
 call print_endofline
 ret
 ~~~
+
+# Práctica No. 1 CONFIGURACIÓN DEL ENTORNO DE PROGRAMACIÓN
+
+[Practica1_Configuración del entorno.pdf](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/files/10725168/Practica1_Configuracion.del.entorno.pdf)
+
+### RESUMEN
+En esta primera y única práctica de la unidad número uno se realizó la configuración del entorno de programación en Linux. Para ello, se empezó realizando algunas demostraciones de comandos en la terminal de Linux, después se instalaron por medio de la terminal lo necesario para programar en ensamblador y se terminó realizando el clásico “Hola mundo” que todos los programadores hacemos al empezar con cualquier lenguaje de programación.
+
+### OBJETIVO
+El objetivo de esta práctica es aprender los comandos básicos de la terminal de Linux y configurar nuestro entorno de programación para empezar a codificar en ensamblador.
+
+### INTRODUCCIÓN
+Esta práctica se realizó para poder tener ya listo nuestro entorno de programación y comenzar a programar en ensamblador. Adicionalmente, durante el proceso de esta práctica se aprendieron algunos de los comandos básicos para manejar la terminal de Linux y poder correr nuestros programas.
+
+### METODOLOGÍA
+Ya teniendo Linux instalado en la partición hecha en nuestro disco duro e iniciado sesión en el mismo, vamos a acceder a la terminal de Linux buscándola en el menú de aplicaciones. Estando en la terminal tecleamos “sudo apt install nasm” para instalar el ensamblador a utilizar e introducimos nuestra clave de usuario para conceder los permisos de superusuario tal y como se aprecia en la siguiente imagen.
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/218540397-eac67fc7-12a5-4e49-ae2d-84b50a37658a.png" width="800" height="250">
+</p>
+ 
+Una vez que ha terminado la instalación, procedemos a teclear “sudo apt install neovim” para instalar Neovim, un editor de texto basado en Vim. Nuevamente tecleamos nuestra clave de usuario y esperamos a que se complete la instalación.
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/218540934-ab4d8b1b-f49d-446e-8080-616b37beea98.png" width="800" height="250">
+</p>
+ 
+Ahora tecleamos “sudo apt install build-essential”, referencias para todos los paquetes necesarios para compilar un paquete Debian. Esta vez como se puede apreciar no nos pidió contraseña.
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/218541188-6351b459-ebb6-44dd-b2ef-985414470fee.png" width="800" height="250">
+</p>
+ 
+Por último pero no menos importante, instalamos Visual Studio Code, para su instalación se tenían dos opciones: por medio de comandos en la terminal o descargando el ejecutable para Linux directamente de su sitio web. En este caso se optó por descargar el ejecutable del siguiente enlace: [Download Visual Studio Code - Mac, Linux, Windows](https://code.visualstudio.com/Download). Una vez instalado, se descargaron extensiones para poder visualizar referencias de lenguaje ensamblador mientras se programa.
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/218541750-0ae5dbb9-d68b-40c1-a283-3d5c4eb6d7e8.png" width="500" height="350">
+</p>
+ 
+Para comprobar que se han instalado correctamente todos los paquetes, se procedió a realizar un “Hola mundo” en Visual y ejecutarlo en la terminal de Linux. Para ello se creó un archivo y se le agregó la extensión “.asm” y se programó el mensaje a mostrar tal y como se muestra en la siguiente imagen.
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/218542081-e092ae5c-326b-422e-8c4d-6ae2c35919aa.png" width="500" height="350">
+</p>
+
+### RESULTADOS
+Una vez que se hizo el programa, accedemos a la terminal de Linux y tecleamos los códigos que se aprecian en imagen. Como resultado obtenemos nuestro mensaje previamente codificado por lo que podemos decir que esta práctica fue un éxito.
+
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/61950097/218542291-f41aeaaa-c46c-4e8c-940f-ad7b80cbe507.png" width="800" height="250">
+</p>
+ 
+### ANÁLISIS
+La práctica se realizó sin ningún contratiempo y el resultado fue exitoso al lograr obtener el tan preciado mensaje que se deseaba visualizar.
+CONCLUSIONES
+Podemos concluir en que Linux es un entorno bastante diferente a Windows, no obstante, con su debida investigación no es del todo difícil comenzar a dominar los comandos básicos de la terminal. Nuevamente, podemos afirmar que la práctica fue un éxito total tanto en instalación como en la ejecución del código. Al completar la práctica se adquirieron conocimientos en el manejo básico de la terminal de Linux, algo de la estructura del lenguaje ensamblador y cómo ejecutar nuestros códigos en la terminal de Linux.
+
+### REFERENCIAS
+Capdevila, E. (2022, 2 mayo). Pregunta frecuente ¿Qué es Linux Build Essential? FAQs de Tecnología. https://tecnofaq.com/pregunta-frecuente-que-es-linux-build-essential/
+¿Qué es neovim? ¿Cómo es diferente de Vim? ¿Y por qué debería importarme? (s. f.). https://qastack.mx/vi/34/what-is-neovim-how-is-it-different-from-vim-and-why-should-i-care
+Ruelas, U. (2017, 6 septiembre). 01. NASMx86: aprendiendo NASM for the lulz. https://codingornot.com/01-nasmx86-aprendiendo-nasm-for-the-lulz
