@@ -28,10 +28,101 @@ determinado símbolo en una instrucción, se conozca la dirección de dicho sím
 ### Ensambladores de dos fases.
 Los ensambladores de dos fases se denominan así debido a que realizan la traducción en dos etapas. En la primera fase, leen el programa fuente y construyen una tabla de símbolos; de esta manera, en la segunda fase, vuelven a leer el programa fuente y pueden ir traduciendo totalmente, puesto que conocen la totalidad de los símbolos utilizados y las posiciones que se les ha asignado. Estos ensambladores son los más utilizados en la actualidad.
 
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/220966863-b4d85782-1f02-4a7d-9808-a14387443361.png">
+</p>
+
 # 2.2 Ciclos numéricos
+
+La arquitectura de los procesadores x86 obliga al uso de segmentos de memoria para manejar la información, el tamaño de estos segmentos es de 64kb. La razón de ser de estos segmentos es que, considerando que el tamaño máximo de un número que puede manejar el procesador esta dado por una palabra de 16 
+bits o registro, no sería posible accesar a más de 65536 localidades de memoria utilizando uno solo de estos registros, ahora, si se divide la memoria de la pc en grupos o segmentos, cada uno de 65536 localidades, y utilizamos una dirección en un registro exclusivo para localizar cada segmento, y entonces cada dirección  de una casilla específica la formamos con dos registros, nos es posible acceder a  una cantidad de 4294967296 bytes de memoria, lo cual es, en la actualidad, más  memoria de la que veremos instalada en una PC. Para que el ensamblador pueda manejar los datos es necesario que cada dato o 
+instrucción se encuentren localizados en el área que corresponde a sus respectivos segmentos. El ensamblador accede a esta información tomando en cuenta la localización del segmento, dada por los registros DS, ES, SS y CS, y dentro de dicho registro la dirección del dato específico
+
 # 2.3 Captura básica de cadenas
+
+En el lenguaje ensamblador el tipo de dato cadena (string) no está definido, pero para fines de programación, una cadena es definida como un conjunto de localidades de memoria consecutivas que se reservan bajo el nombre de una variable.
+
+## Instrucciones para el manejo de strings
+### MOVSB
+Mueve un byte desde una localidad de memoria hasta otra.
+### MOVSW
+Mueve una palabra desde una localidad de memoria hasta otra.
+### LODS (cargar un byte o palabra)
+carga el registro acumulador (AX o AL) con el valor de la localidad de memoria determinada por DS:SI se incrementa tras la transferencia. En el siguiente ejemplo simplemente capturamos una cadena en un vector y la imprimimos cuantas veces quiera el usuario, en este programa  aprendemos a usar vectores en MASM. Los vectores se pueden declarar de cualquier tipo de dato que una variable cualquiera solo que se especifica la longitud del vector y con que tipo de dato inicia al crearse para ello se utiliza la palabra reservada dup.
+
+```
+.model small
+.stack 64
+.data
+inicio db ‘Repetir Texto..’,10,13,’$’
+ingresar db 10,13,’Ingresa tu nombre’, 10,13,’$’
+nombre db ‘Su nombre es: $’
+repetir db 10,13,’Quiere repetir s/n?’,10,13,’$’
+;Declaracion del vector
+vtext db 100 dup(‘$’)
+
+.code
+mov ax,@data
+MOV DS,AX
+lea dx,inicio
+mov ah,09
+int 21h
+
+lea dx,ingresar
+mov ah,09
+int 21h
+
+;Iniciamos nuestro conteo de si en la posicion 0.
+mov si,00h
+leer:
+mov ax,0000
+mov ah,01h
+int 21h
+;Guardamos el valor tecleado por el usuario en la posicion si del vector.
+mov vtext[si],al
+inc si   ;Incrementamos nuestro contador
+cmp al,0dh  ;Se repite el ingreso de datos hasta que se teclee un Enter.
+ja leer
+jb leer
+lea dx,nombre
+mov ah,09
+int 21h
+
+ver:
+mov dx,offset vtext  ;Imprime el contenido del vector con la misma instrucción de una cadena
+mov ah,09h
+int 21h
+lea dx,repetir  ;imprime si quiere ver de nuevo el texto escrito.
+mov ah,09
+int 21h
+mov ah,01h
+int 21h
+cmp al,73h ;Si la tecla presiona es una s se repite la impresión del vector.
+je ver
+
+salir:
+mov ah,4ch
+int 21h
+
+end
+```
 # 2.4 Comparación y prueba
+
+La instrucción CMP pro lo común es utilizada para comparar dos campos de datos, uno de los cuales están contenidos en un registro. El formato general para CMP es:
+``` | [etiqueta:] | CMP | {registro/memoria}, {registro/memoria/inmediato} | ``` 
+
+Observe que la operación compara el primer operando con el segundo; por ejemplo, ¿el valor del primer operando es mayor que, igual o menor que el valor del segundo operando? La instrucción CMPS compara el contenido de una localidad de memoria (direccionada por DS:SI). Dependiendo de la bandera de dirección, CMPS incrementa o disminuye también losregistros SI y DI en 1 para bytes, en 2 para palabras y en 4 para palabras dobles. La operación establece las banderas **AF, CF, OF, PF, SF y ZF.** Cuando se combinan con un prefijo REP y una longitud en el CX, de manera  sucesiva CMPS puede comparar cadenas de cualquier longitud. Pero observe que CMPS proporciona una comparación alfanumérica, esto es, una  comparación de acuerdo a con los valores ASCII. Considere la comparación de dos cadenas que contienen JEAN y JOAN. Algunas derivaciones de CMPS son las siguientes:
+- *CMPSB.* Compara bytes
+- *CMPSD.* Compara palabras dobles
+- *CMPSW.* Compara palabras
+
 # 2.5 Saltos
+La mayoría de los programas constan de varios ciclos en los que una serie de pasos se repite hasta alcanzar un requisito específico y varias pruebas para 
+determinar qué acción se realiza de entre varias posibles. Una instrucción usada comúnmente para la transferencia de control es la 
+instrucción JMP (jump, salto, bifurcación). Un salto es incondicional, ya que la operación transfiere el control bajo cualquier circunstancia. También JMP vacía el resultado de la instrucción previamente procesada; por lo que, un programa con muchas  operaciones de salto puede perder velocidad de procesamiento.
+
+La instrucción LOOP, requiere un valor inicial en el registro CX. En cada iteración, LOOP de forma automática disminuye 1 de CX. Si el valor en el CX es cero, el control pasa a la instrucción que sigue; si el valor en el CX no es cero, el control pasa a la dirección del operando. La distancia debe ser un salto corto, desde -128 hasta +127 bytes. Para una operación que exceda este límite, el ensamblador envía un mensaje como "salto relativo fuera de rango".
+
 # 2.6 Ciclos condicionales
 # 2.7 Incremento y decremento
 # 2.8 Captura de cadenas con formato
@@ -51,5 +142,3 @@ Los ensambladores de dos fases se denominan así debido a que realizan la traduc
 ## Práctica #4: Resta en Ensamblador
 ## Práctica #5: Multiplicación en Ensamblador
 ## Práctica #6: División en Ensamblador
-
-# Fuentes de consulta
