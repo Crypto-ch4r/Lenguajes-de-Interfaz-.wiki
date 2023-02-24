@@ -9,7 +9,7 @@
 - :desktop_computer: [Practica #3 - Suma en Ensamblador](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-3-suma-en-ensamblador)
 - :desktop_computer: [Práctica #4 - Resta en Ensamblador](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-4-resta-en-ensamblador)
 - :desktop_computer: [Práctica #5 - Multiplicación en Ensamblador](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-5-multiplicaci%C3%B3n-en-ensamblador)
-- :desktop_computer:} [Práctica #6 - División en Ensamblador](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-6-divisi%C3%B3n-en-ensamblador)
+- :desktop_computer: [Práctica #6 - División en Ensamblador](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-6-divisi%C3%B3n-en-ensamblador)
 
 ## Tema III - Modularización
 ## Tema IV - Programación de dispositivos
