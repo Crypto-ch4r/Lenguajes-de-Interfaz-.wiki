@@ -85,6 +85,10 @@ Obtuvimos como resultado el tan esperado y clasico "hola mundo" impreso en el mo
 ### Conclusiones
 Durante el desarrollo de esta practica hemos podido reforzar los conocimientos previos que teniamos sobre el lenguaje Ensamblador gracias a una explicacion detallada y documentacion de la misma. Como se menciono en el analisis, se ha podido comprender un poco mejor los registros que usa Ensamblador asi como tambien la importancia de ciertas lineas como es la linea para la salida del programa.
 
+### Referencias
+- Programación en lenguaje ensamblador/Primeros conceptos - Wikilibros. (n.d.). https://es.wikibooks.org/wiki/Programaci%C3%B3n_en_lenguaje_ensamblador/Primeros_conceptos
+- Lenguaje ensamblador. (s. f.). Departamento de Matemáticas. Recuperado 23 de febrero de 2023, de https://www.mat.uson.mx/lcota/Lenguaje%20ensamblador.htm
+
 
 ## Práctica #3: Suma en Ensamblador
 ## Práctica #4: Resta en Ensamblador
