@@ -45,6 +45,8 @@ La práctica resulto ser exitosa al comprobar su correcto funcionamiento con la 
 Fue una práctica de lo más interesante al simular circuitos electrónicos en un sistema como lo es Minecraft, de esta forma y en mi opinión personal, se comprende un poco mejor el funcionamiento de estos componentes que muchas veces suele ser complicado de comprender viéndolos solo de forma teórica. Esta práctica tuvo cierto grado de complejidad ya que anteriormente no había usado redstone para cosas tan complejas pero fue bastante divertida de realizar.
 
 ### Referencias
+- [Vídeo explicativo medio sumador](https://www.youtube.com/watch?v=D_j32KnxJsw)
+- Teja, R. (2021, 20 abril). Binary Adder and Subtractor. Electronics Hub. https://www.electronicshub.org/binary-adder-and-subtractor/
 
 ## Práctica #2: Hola mundo en Ensamblador
 ## Práctica #3: Suma en Ensamblador
