@@ -49,6 +49,43 @@ Fue una práctica de lo más interesante al simular circuitos electrónicos en u
 - Teja, R. (2021, 20 abril). Binary Adder and Subtractor. Electronics Hub. https://www.electronicshub.org/binary-adder-and-subtractor/
 
 ## Práctica #2: Hola mundo en Ensamblador
+### Resumen
+En esta practica se ve mas a fondo el funcionamiento del programa "Hola mundo" en Ensamblador, analizando linea por linea del codigo para comprender los muchos porques del codigo.
+
+### Objetivo
+El objetivo de esta practica es como funcionan los registros y demas comandos basicos del lenguaje ensamblador utilizando un "Hola mundo".
+
+### Introduccion
+En el desarrollo de esta practica numero 2 analizaremos a fondo el funcionamiento de la sintaxis basica del lenguaje Ensamblador haciendo un programa que imprima "Hola mundo" en la pantalla de la computadora. Se veran a fondo los registros que se utilizaran para la realizacion de la misma y el significado de varias instruccciones o lineas completas del programa.
+
+### Metodologia
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/221092301-005ba913-8a22-49e7-aec7-eecd85b98ca3.png" width=700>
+</p>
+
+**section .data**
+
+Esta seccion es la primera en cualquier programa en Ensamblador, en ella se definen los datos a utilizar al igual que las variables. En este caso estamos declarando una cadena de caracteres "msg" que contiene el mensaje y un carácter de nueva línea "\n" (salto de linea). La instrucción "len equ $ - msg" define la longitud de la cadena como la dirección actual menos la dirección de la cadena, lo que significa que "len" tendrá el valor de la longitud de la cadena "msg".
+
+**section .text**
+
+En esta seccion declaramos el codigo principal del programa, basicamente en esta seccion es donde llevamos a cabo todas las opeaciones que realizara el programa (siendo una impresion en pantalla en este caso). La instrucción "global _start" indica que la etiqueta "_start" es el punto de entrada del programa. La etiqueta "_start" comienza con tres instrucciones "mov" que establecen los valores de los registros "edx", "ecx" y "ebx". El registro "edx" se establece en "len", que es la longitud de la cadena de caracteres "msg". El registro "ecx" se establece en "msg", que es la dirección de la cadena de caracteres "msg". Y el registro "ebx" se establece en 1, que indica la salida estándar.
+
+La siguiente instrucción "mov eax,4" establece el valor del registro "eax" en 4, que indica la llamada del sistema "write". La instrucción "int 0x80" hace la llamada al sistema para escribir la cadena en la salida estándar. La última instrucción "mov eax,1" establece el valor del registro "eax" en 1, que indica la llamada del sistema "exit". La instrucción "int 0x80" hace la llamada al sistema para salir del programa terminando con la ejecucion del mismo.
+
+### Resultados
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/221095354-a54ebf25-164a-4168-99e0-df25eab8aec2.png" width=700>
+</p>
+
+### Analisis
+Obtuvimos como resultado el tan esperado y clasico "hola mundo" impreso en el monitor asi como tambien hemos podido comprender un poco mejor como es que funcionan los registros.
+
+### Conclusiones
+Durante el desarrollo de esta practica hemos podido reforzar los conocimientos previos que teniamos sobre el lenguaje Ensamblador gracias a una explicacion detallada y documentacion de la misma. Como se menciono en el analisis, se ha podido comprender un poco mejor los registros que usa Ensamblador asi como tambien la importancia de ciertas lineas como es la linea para la salida del programa.
+
+
 ## Práctica #3: Suma en Ensamblador
 ## Práctica #4: Resta en Ensamblador
 ## Práctica #5: Multiplicación en Ensamblador
