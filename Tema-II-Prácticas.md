@@ -50,13 +50,13 @@ Fue una práctica de lo más interesante al simular circuitos electrónicos en u
 
 ## Práctica #2: Hola mundo en Ensamblador
 ### Resumen
-En esta practica se ve mas a fondo el funcionamiento del programa "Hola mundo" en Ensamblador, analizando linea por linea del codigo para comprender los muchos porques del codigo.
+En esta práctica se ve más a fondo el funcionamiento del programa "Hola mundo" en Ensamblador, analizando línea por línea del código para comprender los muchos porques del código.
 
 ### Objetivo
-El objetivo de esta practica es como funcionan los registros y demas comandos basicos del lenguaje ensamblador utilizando un "Hola mundo".
+El objetivo de esta práctica es cómo funcionan los registros y demás comandos básicos del lenguaje ensamblador utilizando un "Hola mundo".
 
-### Introduccion
-En el desarrollo de esta practica numero 2 analizaremos a fondo el funcionamiento de la sintaxis basica del lenguaje Ensamblador haciendo un programa que imprima "Hola mundo" en la pantalla de la computadora. Se veran a fondo los registros que se utilizaran para la realizacion de la misma y el significado de varias instruccciones o lineas completas del programa.
+### Introducción
+En el desarrollo de esta práctica número 2 analizaremos a fondo el funcionamiento de la sintaxis básica del lenguaje Ensamblador haciendo un programa que imprima "Hola mundo" en la pantalla de la computadora. Se verán a fondo los registros que se utilizaran para la realización de la misma y el significado de varias instrucciones o líneas completas del programa.
 
 ### Metodologia
 <p align="center">
@@ -65,13 +65,13 @@ En el desarrollo de esta practica numero 2 analizaremos a fondo el funcionamient
 
 **section .data**
 
-Esta seccion es la primera en cualquier programa en Ensamblador, en ella se definen los datos a utilizar al igual que las variables. En este caso estamos declarando una cadena de caracteres "msg" que contiene el mensaje y un carácter de nueva línea "\n" (salto de linea). La instrucción "len equ $ - msg" define la longitud de la cadena como la dirección actual menos la dirección de la cadena, lo que significa que "len" tendrá el valor de la longitud de la cadena "msg".
+Esta sección es la primera en cualquier programa en Ensamblador, en ella se definen los datos a utilizar al igual que las variables. En este caso estamos declarando una cadena de caracteres "msg" que contiene el mensaje y un carácter de nueva línea "\n" (salto de línea). La instrucción "len equ $ - msg" define la longitud de la cadena como la dirección actual menos la dirección de la cadena, lo que significa que "len" tendrá el valor de la longitud de la cadena "msg".
 
 **section .text**
 
-En esta seccion declaramos el codigo principal del programa, basicamente en esta seccion es donde llevamos a cabo todas las opeaciones que realizara el programa (siendo una impresion en pantalla en este caso). La instrucción "global _start" indica que la etiqueta "_start" es el punto de entrada del programa. La etiqueta "_start" comienza con tres instrucciones "mov" que establecen los valores de los registros "edx", "ecx" y "ebx". El registro "edx" se establece en "len", que es la longitud de la cadena de caracteres "msg". El registro "ecx" se establece en "msg", que es la dirección de la cadena de caracteres "msg". Y el registro "ebx" se establece en 1, que indica la salida estándar.
+En esta sección declaramos el código principal del programa, básicamente en esta sección es donde llevamos a cabo todas las operaciones que realizara el programa (siendo una impresión en pantalla en este caso). La instrucción "global _start" indica que la etiqueta "_start" es el punto de entrada del programa. La etiqueta "_start" comienza con tres instrucciones "mov" que establecen los valores de los registros "edx", "ecx" y "ebx". El registro "edx" se establece en "len", que es la longitud de la cadena de caracteres "msg". El registro "ecx" se establece en "msg", que es la dirección de la cadena de caracteres "msg". Y el registro "ebx" se establece en 1, que indica la salida estándar.
 
-La siguiente instrucción "mov eax,4" establece el valor del registro "eax" en 4, que indica la llamada del sistema "write". La instrucción "int 0x80" hace la llamada al sistema para escribir la cadena en la salida estándar. La última instrucción "mov eax,1" establece el valor del registro "eax" en 1, que indica la llamada del sistema "exit". La instrucción "int 0x80" hace la llamada al sistema para salir del programa terminando con la ejecucion del mismo.
+La siguiente instrucción "mov eax,4" establece el valor del registro "eax" en 4, que indica la llamada del sistema "write". La instrucción "int 0x80" hace la llamada al sistema para escribir la cadena en la salida estándar. La última instrucción "mov eax,1" establece el valor del registro "eax" en 1, que indica la llamada del sistema "exit". La instrucción "int 0x80" hace la llamada al sistema para salir del programa terminando con la ejecución del mismo.
 
 ### Resultados
 
@@ -79,11 +79,11 @@ La siguiente instrucción "mov eax,4" establece el valor del registro "eax" en 4
 <img src="https://user-images.githubusercontent.com/61950097/221095354-a54ebf25-164a-4168-99e0-df25eab8aec2.png" width=700>
 </p>
 
-### Analisis
-Obtuvimos como resultado el tan esperado y clasico "hola mundo" impreso en el monitor asi como tambien hemos podido comprender un poco mejor como es que funcionan los registros.
+### Análisis
+Obtuvimos como resultado el tan esperado y clásico "hola mundo" impreso en el monitor así como también hemos podido comprender un poco mejor como es que funcionan los registros.
 
 ### Conclusiones
-Durante el desarrollo de esta practica hemos podido reforzar los conocimientos previos que teniamos sobre el lenguaje Ensamblador gracias a una explicacion detallada y documentacion de la misma. Como se menciono en el analisis, se ha podido comprender un poco mejor los registros que usa Ensamblador asi como tambien la importancia de ciertas lineas como es la linea para la salida del programa.
+Durante el desarrollo de esta práctica hemos podido reforzar los conocimientos previos que teníamos sobre el lenguaje Ensamblador gracias a una explicación detallada y documentación de la misma. Como se mencionó en el análisis, se ha podido comprender un poco mejor los registros que usa Ensamblador así como también la importancia de ciertas líneas como es la línea para la salida del programa.
 
 ### Referencias
 - Programación en lenguaje ensamblador/Primeros conceptos - Wikilibros. (n.d.). https://es.wikibooks.org/wiki/Programaci%C3%B3n_en_lenguaje_ensamblador/Primeros_conceptos
@@ -95,38 +95,39 @@ Durante el desarrollo de esta practica hemos podido reforzar los conocimientos p
 ## Práctica #5: Multiplicación en Ensamblador
 ## Práctica #6: División en Ensamblador
 ### Resumen
-En esta practica nuevamente empleamos operadores arimeticos para realizar operaciones matematicas siendo en este caso una division entre dos numeros.
+En esta práctica nuevamente empleamos operadores aritméticos para realizar operaciones matemáticas siendo en este caso una división entre dos números.
 
 ### Objetivo
-Conocer el comando div y ver mas a profundidad como realizar operaciones matematicas en Ensamblador.
+Conocer el comando div y ver más a profundidad como realizar operaciones matemáticas en Ensamblador.
 
-### Introduccion
-En esta practica realizaremos un programa en Ensamblador que sea capaz de dividir dos numeros entre si e imprimiendo su resultado en la consola.
+### Introducción
+En esta práctica realizaremos un programa en Ensamblador que sea capaz de dividir dos números entre si e imprimiendo su resultado en la consola.
 
-### Metodologia
+### Metodología
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/61950097/221098219-99d9e4d6-72bd-422d-8826-97148ad64d17.png" width=400>
 </p>
 
 NOTA: Usamos .bss para reservar un byte en memoria para dicha variable.
-Empezamos declarando la variable que almacenara el resultado a imprimir. En la seccion principal (.text) del codigo vamos a declarar nuestro punto de entrada _start comenzando con instrucciones mov para inicializar los registros bx, dx y y ax con los valores 2, 0 y 8 como se puede apreciar en el codigo de arriba.
-NOTA: Al asignarle un 0 al registro dx, este se borra. 
-Acto seguido, hacemos llamada a la funcion div para realizar la division entre los valores almacenados en ax y bx siendo 8 y 4 respectivamente dando como resultado un 4 siendo este ultimo almacenado en ax. Despues de la division sumamos 48 al resultado para que este equivalga a su representacion ASCII correcta, si omitieramos esta suma la consola imprimiria un valor completamente diferente.
+Empezamos declarando la variable que almacenara el resultado a imprimir. En la sección principal (.text) del código vamos a declarar nuestro punto de entrada _start comenzando con instrucciones mov para inicializar los registros bx, dx y y ax con los valores 2, 0 y 8 como se puede apreciar en el código de arriba.
+- :warning: **NOTA:** Al asignarle un 0 al registro dx, este se borra. 
+Acto seguido, hacemos llamada a la función div para realizar la división entre los valores almacenados en ax y bx siendo 8 y 4 respectivamente dando como resultado un 4 siendo este último almacenado en ax. Después de la división sumamos 48 al resultado para que este equivalga a su representación ASCII correcta, si omitiéramos esta suma la consola imprimiría un valor completamente diferente.
 
-Despues con otra instruccion mov movemos nuestro resultado del registro ax a la variable correspondiente que en este caso seria resultado. FInalmente se hacen las interrupciones del sistema necesarias para imprimir el resultado en consola y finalmente finalizar la ejecucion del programa.
+Después con otra instrucción mov movemos nuestro resultado del registro ax a la variable correspondiente que en este caso sería resultado. Finalmente se hacen las interrupciones del sistema necesarias para imprimir el resultado en consola y finalmente finalizar la ejecución del programa.
 
 ### Resultados
 <p align="center">
 <img src="https://user-images.githubusercontent.com/61950097/221099990-932bc471-5340-4b01-b0cb-a474687879b6.png" width=700>
 </p>
-Nota: Se intentaron diversos metodos para conseguir un salto de linea, sin embargo al momento de ensamblar el codigo este fallaba debido a errores por esas modificaciones. Al final se opto por dejarlo pues la practica al final de cuentas cumple su cometido al lograr la division entre dos numeros.
 
-### Analisis
-El resultado fue justamente lo que se esperaba, un 4 en la consola. La practica la unica complicacion que tuvo fue la ausencia del salto de linea.
+- :warning: **NOTA:** Se intentaron diversos métodos para conseguir un salto de línea, sin embargo al momento de ensamblar el código este fallaba debido a errores por esas modificaciones. Al final se optó por dejarlo pues la practica al final de cuentas cumple su cometido al lograr la división entre dos números.
+
+### Análisis
+El resultado fue justamente lo que se esperaba, un 4 en la consola. La practica la única complicación que tuvo fue la ausencia del salto de línea.
 
 ### Conclusiones
-Fue una practica sencilla de realizar, dividir un numero entero entre otro y que de como resultado un numero entero no fue mucha ciencia. POr otro lado, el salto de linea si dio algunas complicaciones y se sigue buscando alguna solucion para poder lograrlo sin que truene el programa, no obstante, en lo personal creo que se cumplio el objetivo de la practica.
+Fue una práctica sencilla de realizar, dividir un numero entero entre otro y que dé como resultado un numero entero no fue mucha ciencia. Por otro lado, el salto de línea si dio algunas complicaciones y se sigue buscando alguna solución para poder lograrlo sin que truene el programa, no obstante, en lo personal creo que se cumplio el objetivo de la practica.
 
 ### Referencias
 
