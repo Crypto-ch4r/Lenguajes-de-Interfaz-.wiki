@@ -134,11 +134,3 @@ La instrucción LOOP, requiere un valor inicial en el registro CX. En cada itera
 # 2.14 Obtención de una cadena con la representación hexadecimal
 # 2.15 Captura y almacenamiento de datos numéricos
 # 2.16 Operaciones básicas sobre archivos de disco
-
-# Prácticas unidad II
-## Práctica #1: Medio sumador en Minecraft utilizando compuertas lógicas básicas
-## Práctica #2: Hola mundo en Ensamblador
-## Práctica #3: Suma en Ensamblador
-## Práctica #4: Resta en Ensamblador
-## Práctica #5: Multiplicación en Ensamblador
-## Práctica #6: División en Ensamblador
