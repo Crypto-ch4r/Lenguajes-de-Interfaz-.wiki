@@ -94,3 +94,40 @@ Durante el desarrollo de esta practica hemos podido reforzar los conocimientos p
 ## Práctica #4: Resta en Ensamblador
 ## Práctica #5: Multiplicación en Ensamblador
 ## Práctica #6: División en Ensamblador
+### Resumen
+En esta practica nuevamente empleamos operadores arimeticos para realizar operaciones matematicas siendo en este caso una division entre dos numeros.
+
+### Objetivo
+Conocer el comando div y ver mas a profundidad como realizar operaciones matematicas en Ensamblador.
+
+### Introduccion
+En esta practica realizaremos un programa en Ensamblador que sea capaz de dividir dos numeros entre si e imprimiendo su resultado en la consola.
+
+### Metodologia
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/221098219-99d9e4d6-72bd-422d-8826-97148ad64d17.png" width=400>
+</p>
+
+NOTA: Usamos .bss para reservar un byte en memoria para dicha variable.
+Empezamos declarando la variable que almacenara el resultado a imprimir. En la seccion principal (.text) del codigo vamos a declarar nuestro punto de entrada _start comenzando con instrucciones mov para inicializar los registros bx, dx y y ax con los valores 2, 0 y 8 como se puede apreciar en el codigo de arriba.
+NOTA: Al asignarle un 0 al registro dx, este se borra. 
+Acto seguido, hacemos llamada a la funcion div para realizar la division entre los valores almacenados en ax y bx siendo 8 y 4 respectivamente dando como resultado un 4 siendo este ultimo almacenado en ax. Despues de la division sumamos 48 al resultado para que este equivalga a su representacion ASCII correcta, si omitieramos esta suma la consola imprimiria un valor completamente diferente.
+
+Despues con otra instruccion mov movemos nuestro resultado del registro ax a la variable correspondiente que en este caso seria resultado. FInalmente se hacen las interrupciones del sistema necesarias para imprimir el resultado en consola y finalmente finalizar la ejecucion del programa.
+
+### Resultados
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/221099990-932bc471-5340-4b01-b0cb-a474687879b6.png" width=700>
+</p>
+Nota: Se intentaron diversos metodos para conseguir un salto de linea, sin embargo al momento de ensamblar el codigo este fallaba debido a errores por esas modificaciones. Al final se opto por dejarlo pues la practica al final de cuentas cumple su cometido al lograr la division entre dos numeros.
+
+### Analisis
+El resultado fue justamente lo que se esperaba, un 4 en la consola. La practica la unica complicacion que tuvo fue la ausencia del salto de linea.
+
+### Conclusiones
+Fue una practica sencilla de realizar, dividir un numero entero entre otro y que de como resultado un numero entero no fue mucha ciencia. POr otro lado, el salto de linea si dio algunas complicaciones y se sigue buscando alguna solucion para poder lograrlo sin que truene el programa, no obstante, en lo personal creo que se cumplio el objetivo de la practica.
+
+### Referencias
+
+- Lenguaje ensamblador. (s. f.). Departamento de Matemáticas. Recuperado 23 de febrero de 2023, de https://www.mat.uson.mx/lcota/Lenguaje%20ensamblador.htm
