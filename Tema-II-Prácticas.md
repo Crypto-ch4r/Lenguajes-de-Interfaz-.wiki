@@ -91,14 +91,42 @@ Durante el desarrollo de esta práctica hemos podido reforzar los conocimientos 
 
 
 ## Práctica #3: Suma en Ensamblador
+### Resumen
+### Objetivo
+### Metodología
+### Resultados
+### Análisis
+### Conclusiones
+### Referencias
+
 ## Práctica #4: Resta en Ensamblador
+### Resumen
+### Objetivo
+### Metodología
+### Resultados
+### Análisis
+### Conclusiones
+### Referencias
+
 ## Práctica #5: Multiplicación en Ensamblador
+### Resumen
+En esta práctica nuevamente empleamos operadores aritméticos para realizar operaciones matemáticas siendo en este caso una multiplicación entre dos números.
+
+### Objetivo
+Conocer el comando **mul** y ver más a profundidad como realizar operaciones matemáticas en Ensamblador.
+
+### Metodología
+### Resultados
+### Análisis
+### Conclusiones
+### Referencias
+
 ## Práctica #6: División en Ensamblador
 ### Resumen
 En esta práctica nuevamente empleamos operadores aritméticos para realizar operaciones matemáticas siendo en este caso una división entre dos números.
 
 ### Objetivo
-Conocer el comando div y ver más a profundidad como realizar operaciones matemáticas en Ensamblador.
+Conocer el comando **div** y ver más a profundidad como realizar operaciones matemáticas en Ensamblador.
 
 ### Introducción
 En esta práctica realizaremos un programa en Ensamblador que sea capaz de dividir dos números entre si e imprimiendo su resultado en la consola.
