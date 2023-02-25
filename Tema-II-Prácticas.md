@@ -101,16 +101,25 @@ Conocer el comando **add** y ver más a profundidad como realizar operaciones ma
 Esta es la primera práctica a realizar haciendo uso de las operaciones aritméticas básicas, para esta práctica se comenzara con la operación de suma en la cual como resultado debemos de obtener la suma correcta de dos números almacenados en los registros de la computadora.
 
 ### Metodología
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/221340949-600c066d-632d-458f-bea2-eb22246d2d54.png" width=700>
+</p>
+
 **Section .data**
+
 Como en prácticas anteriores en esta sección declaramos nuestras variables y datos a utilizar durante la ejecución. Para esta práctica solo vamos a definir la variable **"resultado"** y le asignamos el tamaño de un byte con "db" y la inicializamos en cero. Seguido de esto el salto de línea.
 
 **Section .text**
+
 Como se ha dicho anteriormente en otras prácticas, esta sección contiene en código principal del programa. Aquí vamos a definir la función **_start** para definir el punto de entrada al programa. Seguido de esto, asignamos en los registros **eax** y **ebx** los valores 2 y 3 que son los números a sumar para esta práctica. Después de esto, hacemos uso de **add** para sumar los valores de ambos registros mencionados y lo almacenamos en **eax**. Acto seguido hacemos uso de la función **add** para sumar un 48 al número resultante de la suma, esto para que corresponda al valor ASCII correspondiente a la suma de esos dos números.
 
 Almacenamos todo en la variable resultado y haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
 
 ### Resultados
 Como resultado obtenemos un 5 en la consola por lo que podemos decir que se logró llegar al resultado esperado.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/221341049-f3519722-8ac8-4ff6-a8c0-3b8f9c772623.png" width=700>
+</p>
 
 ### Análisis
 Al obtener los resultados esperados, podemos decir que la práctica resultó ser todo un éxito. Aunque la complejidad aumento bastante al querer realizar una suma de dos dígitos.
@@ -133,16 +142,26 @@ Conocer el comando **sub** y ver más a profundidad como realizar operaciones ma
 Esta es la segunda práctica a realizar haciendo uso de las operaciones aritméticas básicas, para esta práctica vamos a realizar la resta entre dos números de un digito, positivos y enteros en la cual como resultado debemos de obtener la resta correcta de dos números almacenados en los registros de la computadora.
 
 ### Metodología
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/221341210-268c8e2c-8beb-4db6-a7c6-5e8de67a6386.png" width=700>
+</p>
+
 **Section .data**
+
 Declaramos nuestras variables y datos a utilizar durante la ejecución. Para esta práctica solo vamos a definir la variable **"resultado"** como una cadena de caracteres para almacenar un texto.
 
 **Section .text**
+
 Definimos la función **_start** para definir el punto de entrada al programa. Seguido de esto, movemos a los registros **ebx** y **eax** los valores 8 y 5 que son los números a restar para esta práctica.  Después de esto, hacemos uso de **sub** para hacer la operación aritmética entre los valores de ambos registros mencionados y almacenamos el resultado. Acto seguido hacemos uso de la función **add** para sumar un 48 al número resultante de la resta, para que corresponda al valor ASCII correspondiente a la resta de esos dos números.
 
 Almacenamos todo en la variable resultado y haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
 
 ### Resultados
 Como resultado obtenemos un 3 impreso en la consola del sistema por lo que podemos decir que se ha obtenido el resultado esperado de manera exitosa.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/221341261-a9874367-a4b1-4b0e-8776-77ea1b4f9f4f.png" width=700>
+</p>
 
 ### Análisis
 La práctica se concluyó de manera exitosa, no obstante hubieron algunas complicaciones al querer restar de forma que el resultado sea un **número negativo** y se pudo notar que el grado de complejidad se elevó bastante.
@@ -161,16 +180,27 @@ En esta práctica nuevamente empleamos operadores aritméticos básicos para rea
 Conocer el comando **mul** y ver más a profundidad como realizar operaciones matemáticas en Ensamblador.
 
 ### Metodología
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/221341337-747eb51d-a6f2-424e-903a-975c2e175c4e.png" width=700>
+</p>
+
 **Section .data**
+
 Al igual que en otras prácticas, comenzamos definiendo la variable en la que se va a almacenar nuestro resultado reservando un byte de memoria para el mismo con la palabra **resb**
 
 **Section .text**
+
 Definimos la función **_start** para definir el punto de entrada al programa. Seguido de esto, asignamos en los registros **ax** y **cx** los valores 3 y 3 que son los números a multiplicar para esta práctica. Después de esto, hacemos uso de **mul** para realizar la multiplicación de los valores de ambos registros mencionados y lo almacenamos en **ax**. Acto seguido uso nuevamente de la función **add** para sumar un 48 al número resultante de la operación, para que corresponda al valor ASCII correspondiente a la resta de esos dos números.
 
 Almacenamos todo en la variable resultado y haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
 
 ### Resultados
 Como resultado obtenemos un 9 impreso en la consola del sistema, por lo que podemos decir que hemos llegado al resultado esperado.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/221341398-c9650647-400b-4e62-a028-af100b7eb9f2.png" width=700>
+</p>
 
 ### Análisis
 Realizar esta práctica fue relativamente sencilla ya que no requirió de romperse mucho la cabeza una vez que conoces las funciones y algo de sintaxis para mover los valores entre registros, etc.
@@ -205,6 +235,7 @@ Acto seguido, hacemos llamada a la función div para realizar la división entre
 Después con otra instrucción mov movemos nuestro resultado del registro ax a la variable correspondiente que en este caso sería resultado. Finalmente se hacen las interrupciones del sistema necesarias para imprimir el resultado en consola y finalmente finalizar la ejecución del programa.
 
 ### Resultados
+
 <p align="center">
 <img src="https://user-images.githubusercontent.com/61950097/221099990-932bc471-5340-4b01-b0cb-a474687879b6.png" width=700>
 </p>
