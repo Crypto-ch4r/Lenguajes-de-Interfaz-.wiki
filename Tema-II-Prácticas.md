@@ -92,34 +92,94 @@ Durante el desarrollo de esta práctica hemos podido reforzar los conocimientos 
 
 ## Práctica #3: Suma en Ensamblador
 ### Resumen
+En esta práctica se realizó la suma de dos números haciendo uso de la instrucción **add** perteneciente al lenguaje Ensamblador como parte de las operaciones aritméticas básicas.
+
 ### Objetivo
+Conocer el comando **add** y ver más a profundidad como realizar operaciones matemáticas en Ensamblador obteniendo la suma de dos números enteros almacenados en registros.
+
+### Introducción
+Esta es la primera práctica a realizar haciendo uso de las operaciones aritméticas básicas, para esta práctica se comenzara con la operación de suma en la cual como resultado debemos de obtener la suma correcta de dos números almacenados en los registros de la computadora.
+
 ### Metodología
+**Section .data**
+Como en prácticas anteriores en esta sección declaramos nuestras variables y datos a utilizar durante la ejecución. Para esta práctica solo vamos a definir la variable **"resultado"** y le asignamos el tamaño de un byte con "db" y la inicializamos en cero. Seguido de esto el salto de línea.
+
+**Section .text**
+Como se ha dicho anteriormente en otras prácticas, esta sección contiene en código principal del programa. Aquí vamos a definir la función **_start** para definir el punto de entrada al programa. Seguido de esto, asignamos en los registros **eax** y **ebx** los valores 2 y 3 que son los números a sumar para esta práctica. Después de esto, hacemos uso de **add** para sumar los valores de ambos registros mencionados y lo almacenamos en **eax**. Acto seguido hacemos uso de la función **add** para sumar un 48 al número resultante de la suma, esto para que corresponda al valor ASCII correspondiente a la suma de esos dos números.
+
+Almacenamos todo en la variable resultado y haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
+
 ### Resultados
+Como resultado obtenemos un 5 en la consola por lo que podemos decir que se logró llegar al resultado esperado.
+
 ### Análisis
+Al obtener los resultados esperados, podemos decir que la práctica resultó ser todo un éxito. Aunque la complejidad aumento bastante al querer realizar una suma de dos dígitos.
+
 ### Conclusiones
+Hacer una suma de números de un solo digito en Ensamblador resulto ser una tarea sencilla, no obstante la complejidad aumenta bastante al involucrar sumas de números de más de un digito así como también resultados de dos dígitos debido a que la tabla de símbolos ASCII solo tiene los números del 0 al 9 y por ende para mostrar números de dos dígitos lo más probable es que requiera de una concatenación.
+
 ### Referencias
+- Programación en lenguaje ensamblador/Primeros conceptos - Wikilibros. (n.d.). https://es.wikibooks.org/wiki/Programaci%C3%B3n_en_lenguaje_ensamblador/Primeros_conceptos
+8051 Set de instrucciones: ADD. (s. f.). http://www.sc.ehu.es/sbweb/webcentro/automatica/web_8051/Contenido/set_8051/Instrucciones/51add.htm
 
 ## Práctica #4: Resta en Ensamblador
 ### Resumen
+En esta práctica se realizó la resta de dos números haciendo uso de la instrucción **sub** perteneciente al lenguaje Ensamblador como parte de las operaciones aritméticas básicas.
+
 ### Objetivo
+Conocer el comando **sub** y ver más a profundidad como realizar operaciones matemáticas en Ensamblador obteniendo la suma de dos números enteros almacenados en registros.
+
+### Introducción
+Esta es la segunda práctica a realizar haciendo uso de las operaciones aritméticas básicas, para esta práctica vamos a realizar la resta entre dos números de un digito, positivos y enteros en la cual como resultado debemos de obtener la resta correcta de dos números almacenados en los registros de la computadora.
+
 ### Metodología
+**Section .data**
+Declaramos nuestras variables y datos a utilizar durante la ejecución. Para esta práctica solo vamos a definir la variable **"resultado"** como una cadena de caracteres para almacenar un texto.
+
+**Section .text**
+Definimos la función **_start** para definir el punto de entrada al programa. Seguido de esto, movemos a los registros **ebx** y **eax** los valores 8 y 5 que son los números a restar para esta práctica.  Después de esto, hacemos uso de **sub** para hacer la operación aritmética entre los valores de ambos registros mencionados y almacenamos el resultado. Acto seguido hacemos uso de la función **add** para sumar un 48 al número resultante de la resta, para que corresponda al valor ASCII correspondiente a la resta de esos dos números.
+
+Almacenamos todo en la variable resultado y haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
+
 ### Resultados
+Como resultado obtenemos un 3 impreso en la consola del sistema por lo que podemos decir que se ha obtenido el resultado esperado de manera exitosa.
+
 ### Análisis
+La práctica se concluyó de manera exitosa, no obstante hubieron algunas complicaciones al querer restar de forma que el resultado sea un **número negativo** y se pudo notar que el grado de complejidad se elevó bastante.
+
 ### Conclusiones
+A medida que avanzamos con las prácticas de operaciones aritméticas básicas, podemos darnos cuenta de que el lenguaje Ensamblador es un lenguaje **MUY** diferente a los lenguajes de programación de alto nivel a los que estamos acostumbrados muchos desde que tomamos programación en el bachillerato ya que en un lenguaje de alto nivel como lo es Java es bastante sencillo conseguir números negativos, sumar números de más de un digito, etcétera.
+
 ### Referencias
+Assembly - Arithmetic Instructions. (s. f.). https://www.tutorialspoint.com/assembly_programming/assembly_arithmetic_instructions.htm
 
 ## Práctica #5: Multiplicación en Ensamblador
 ### Resumen
-En esta práctica nuevamente empleamos operadores aritméticos para realizar operaciones matemáticas siendo en este caso una multiplicación entre dos números.
+En esta práctica nuevamente empleamos operadores aritméticos básicos para realizar operaciones matemáticas siendo en este caso una multiplicación entre dos números con apoyo de la función **mul**
 
 ### Objetivo
 Conocer el comando **mul** y ver más a profundidad como realizar operaciones matemáticas en Ensamblador.
 
 ### Metodología
+**Section .data**
+Al igual que en otras prácticas, comenzamos definiendo la variable en la que se va a almacenar nuestro resultado reservando un byte de memoria para el mismo con la palabra **resb**
+
+**Section .text**
+Definimos la función **_start** para definir el punto de entrada al programa. Seguido de esto, asignamos en los registros **ax** y **cx** los valores 3 y 3 que son los números a multiplicar para esta práctica. Después de esto, hacemos uso de **mul** para realizar la multiplicación de los valores de ambos registros mencionados y lo almacenamos en **ax**. Acto seguido uso nuevamente de la función **add** para sumar un 48 al número resultante de la operación, para que corresponda al valor ASCII correspondiente a la resta de esos dos números.
+
+Almacenamos todo en la variable resultado y haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
+
 ### Resultados
+Como resultado obtenemos un 9 impreso en la consola del sistema, por lo que podemos decir que hemos llegado al resultado esperado.
+
 ### Análisis
+Realizar esta práctica fue relativamente sencilla ya que no requirió de romperse mucho la cabeza una vez que conoces las funciones y algo de sintaxis para mover los valores entre registros, etc.
+
 ### Conclusiones
+A pesar de que fue una práctica relativamente sencilla, lo más probable es que aumente su dificultad al querer agregar números de más de un digito como se ha visto en prácticas previas durante esta segunda unidad.
+
 ### Referencias
+Assembly - Arithmetic Instructions. (s. f.). https://www.tutorialspoint.com/assembly_programming/assembly_arithmetic_instructions.htm
 
 ## Práctica #6: División en Ensamblador
 ### Resumen
@@ -155,7 +215,7 @@ Después con otra instrucción mov movemos nuestro resultado del registro ax a l
 El resultado fue justamente lo que se esperaba, un 4 en la consola. La practica la única complicación que tuvo fue la ausencia del salto de línea.
 
 ### Conclusiones
-Fue una práctica sencilla de realizar, dividir un numero entero entre otro y que dé como resultado un numero entero no fue mucha ciencia. Por otro lado, el salto de línea si dio algunas complicaciones y se sigue buscando alguna solución para poder lograrlo sin que truene el programa, no obstante, en lo personal creo que se cumplio el objetivo de la practica.
+Fue una práctica sencilla de realizar, dividir un numero entero entre otro y que dé como resultado un numero entero no fue mucha ciencia. Por otro lado, el salto de línea si dio algunas complicaciones y se sigue buscando alguna solución para poder lograrlo sin que truene el programa, no obstante, en lo personal creo que se cumplió el objetivo de la práctica.
 
 ### Referencias
 
