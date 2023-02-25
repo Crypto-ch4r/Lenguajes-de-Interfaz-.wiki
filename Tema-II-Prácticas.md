@@ -120,7 +120,7 @@ Como resultado obtenemos un 5 en la consola por lo que podemos decir que se logr
 <p align="center">
 <img src="https://user-images.githubusercontent.com/61950097/221341049-f3519722-8ac8-4ff6-a8c0-3b8f9c772623.png" width=700>
 </p>
-- :warning: **NOTA:** Se intentaron diversos métodos para conseguir un salto de línea, sin embargo al momento de ensamblar el código este fallaba debido a errores por esas modificaciones. Al final se optó por dejarlo pues la practica al final de cuentas cumple su cometido al lograr la suma entre dos números.
+- :warning: NOTA: Se intentaron diversos métodos para conseguir un salto de línea, sin embargo al momento de ensamblar el código este fallaba debido a errores por esas modificaciones. Al final se optó por dejarlo pues la practica al final de cuentas cumple su cometido al lograr la suma entre dos números.
 
 ### Análisis
 Al obtener los resultados esperados, podemos decir que la práctica resultó ser todo un éxito. Aunque la complejidad aumento bastante al querer realizar una suma de dos dígitos.
@@ -144,7 +144,7 @@ Esta es la segunda práctica a realizar haciendo uso de las operaciones aritmét
 
 ### Metodología
 <p align="center">
-<img src="https://user-images.githubusercontent.com/61950097/221341210-268c8e2c-8beb-4db6-a7c6-5e8de67a6386.png" width=700>
+<img src="https://user-images.githubusercontent.com/61950097/221341210-268c8e2c-8beb-4db6-a7c6-5e8de67a6386.png" width=400>
 </p>
 
 **Section .data**
@@ -163,7 +163,7 @@ Como resultado obtenemos un 3 impreso en la consola del sistema por lo que podem
 <p align="center">
 <img src="https://user-images.githubusercontent.com/61950097/221341261-a9874367-a4b1-4b0e-8776-77ea1b4f9f4f.png" width=700>
 </p>
-- :warning: **NOTA:** Se intentaron diversos métodos para conseguir un salto de línea, sin embargo al momento de ensamblar el código este fallaba debido a errores por esas modificaciones. Al final se optó por dejarlo pues la practica al final de cuentas cumple su cometido al lograr la resta entre dos números.
+- :warning: NOTA: Se intentaron diversos métodos para conseguir un salto de línea, sin embargo al momento de ensamblar el código este fallaba debido a errores por esas modificaciones. Al final se optó por dejarlo pues la practica al final de cuentas cumple su cometido al lograr la resta entre dos números.
 
 ### Análisis
 La práctica se concluyó de manera exitosa, no obstante hubieron algunas complicaciones al querer restar de forma que el resultado sea un **número negativo** y se pudo notar que el grado de complejidad se elevó bastante.
@@ -184,7 +184,7 @@ Conocer el comando **mul** y ver más a profundidad como realizar operaciones ma
 ### Metodología
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/61950097/221341337-747eb51d-a6f2-424e-903a-975c2e175c4e.png" width=700>
+<img src="https://user-images.githubusercontent.com/61950097/221341337-747eb51d-a6f2-424e-903a-975c2e175c4e.png" width=400>
 </p>
 
 **Section .data**
