@@ -120,6 +120,7 @@ Como resultado obtenemos un 5 en la consola por lo que podemos decir que se logr
 <p align="center">
 <img src="https://user-images.githubusercontent.com/61950097/221341049-f3519722-8ac8-4ff6-a8c0-3b8f9c772623.png" width=700>
 </p>
+- :warning: **NOTA:** Se intentaron diversos métodos para conseguir un salto de línea, sin embargo al momento de ensamblar el código este fallaba debido a errores por esas modificaciones. Al final se optó por dejarlo pues la practica al final de cuentas cumple su cometido al lograr la suma entre dos números.
 
 ### Análisis
 Al obtener los resultados esperados, podemos decir que la práctica resultó ser todo un éxito. Aunque la complejidad aumento bastante al querer realizar una suma de dos dígitos.
@@ -162,6 +163,7 @@ Como resultado obtenemos un 3 impreso en la consola del sistema por lo que podem
 <p align="center">
 <img src="https://user-images.githubusercontent.com/61950097/221341261-a9874367-a4b1-4b0e-8776-77ea1b4f9f4f.png" width=700>
 </p>
+- :warning: **NOTA:** Se intentaron diversos métodos para conseguir un salto de línea, sin embargo al momento de ensamblar el código este fallaba debido a errores por esas modificaciones. Al final se optó por dejarlo pues la practica al final de cuentas cumple su cometido al lograr la resta entre dos números.
 
 ### Análisis
 La práctica se concluyó de manera exitosa, no obstante hubieron algunas complicaciones al querer restar de forma que el resultado sea un **número negativo** y se pudo notar que el grado de complejidad se elevó bastante.
@@ -191,16 +193,18 @@ Al igual que en otras prácticas, comenzamos definiendo la variable en la que se
 
 **Section .text**
 
-Definimos la función **_start** para definir el punto de entrada al programa. Seguido de esto, asignamos en los registros **ax** y **cx** los valores 3 y 3 que son los números a multiplicar para esta práctica. Después de esto, hacemos uso de **mul** para realizar la multiplicación de los valores de ambos registros mencionados y lo almacenamos en **ax**. Acto seguido uso nuevamente de la función **add** para sumar un 48 al número resultante de la operación, para que corresponda al valor ASCII correspondiente a la resta de esos dos números.
+Definimos la función **_start** para definir el punto de entrada al programa. Seguido de esto, asignamos en los registros **ax** y **cx** los valores 3 y 2 que son los números a multiplicar para esta práctica. Después de esto, hacemos uso de **mul** para realizar la multiplicación de los valores de ambos registros mencionados y lo almacenamos en **ax**. Acto seguido uso nuevamente de la función **add** para sumar un 48 al número resultante de la operación, para que corresponda al valor ASCII correspondiente a la resta de esos dos números.
 
 Almacenamos todo en la variable resultado y haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
 
 ### Resultados
-Como resultado obtenemos un 9 impreso en la consola del sistema, por lo que podemos decir que hemos llegado al resultado esperado.
+Como resultado obtenemos un 6 impreso en la consola del sistema, por lo que podemos decir que hemos llegado al resultado esperado.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/61950097/221341398-c9650647-400b-4e62-a028-af100b7eb9f2.png" width=700>
 </p>
+
+- :warning: **NOTA:** Se intentaron diversos métodos para conseguir un salto de línea, sin embargo al momento de ensamblar el código este fallaba debido a errores por esas modificaciones. Al final se optó por dejarlo pues la practica al final de cuentas cumple su cometido al lograr la multiplicación entre dos números.
 
 ### Análisis
 Realizar esta práctica fue relativamente sencilla ya que no requirió de romperse mucho la cabeza una vez que conoces las funciones y algo de sintaxis para mover los valores entre registros, etc.
