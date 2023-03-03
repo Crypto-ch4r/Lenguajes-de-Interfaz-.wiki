@@ -124,7 +124,76 @@ instrucción JMP (jump, salto, bifurcación). Un salto es incondicional, ya que 
 La instrucción LOOP, requiere un valor inicial en el registro CX. En cada iteración, LOOP de forma automática disminuye 1 de CX. Si el valor en el CX es cero, el control pasa a la instrucción que sigue; si el valor en el CX no es cero, el control pasa a la dirección del operando. La distancia debe ser un salto corto, desde -128 hasta +127 bytes. Para una operación que exceda este límite, el ensamblador envía un mensaje como "salto relativo fuera de rango".
 
 # 2.6 Ciclos condicionales
+Los ciclos condicionales son estructuras de control de flujo que permiten a los programas tomar decisiones basadas en condiciones específicas. En esencia, un ciclo condicional es una construcción de programación que le indica al programa qué hacer si se cumple una condición determinada, y qué hacer si no se cumple. 
+
+En muchos lenguajes de programación, el ciclo condicional más básico es la instrucción "if". La instrucción "if" evalúa una condición y, si la condición es verdadera, ejecuta un bloque de código específico. Si la condición es falsa, el bloque de código no se ejecuta. En algunos lenguajes de programación, también hay una instrucción "else" que permite ejecutar un bloque de código diferente si la condición evaluada en el "if" es falsa. Otra estructura de control de flujo común en los lenguajes de programación es la instrucción "switch". La instrucción "switch" permite evaluar una expresión y ejecutar diferentes bloques de código dependiendo del valor de la expresión. En ensamblador, tenemos los siguientes ciclos condicionales:
+
+- **LOOP etiqueta**
+La instrucción loop decrementa CX en 1, y transfiere el flujo del programa a la  etiqueta dada como operando si CX es diferente a 1. Sintaxis y ejemplo: 
+```
+  mov cx, 5       ; Establece el contador en 5
+loop_start:
+    ; Inserte aquí el código que se repetirá en el loop
+    loop loop_start ; Repite el loop hasta que CX sea 0
+```
+- **Instrucción LOOPE**
+Propósito: Generar un ciclo en el programa considerando el estado de ZF. Sintaxis y ejemplo:
+```
+    mov ecx, 10     ; Establece el contador en 10
+    mov esi, offset cadena ; Establece el puntero a la cadena
+    mov al, 'A'     ; Establece el valor a buscar en la cadena
+loop_start:
+    cmp byte ptr [esi], al ; Compara el valor actual de la cadena con AL
+    jne loop_exit   ; Salta fuera del loop si la comparación no es verdadera
+    inc esi         ; Incrementa el puntero de cadena
+    dec ecx         ; Decrementa el contador
+    loope loop_start ; Repite el loop mientras ECX no sea cero y la comparación sea verdadera
+loop_exit:
+```
+
+- **LOOPE etiqueta**
+Esta instrucción decrementa CX en 1. Si CX es diferente a cero y ZF es igual a 1, entonces el flujo del programa se transfiere a la etiqueta indicada como operando. Sintaxis y ejemplo:
+```
+    mov ecx, 5      ; Establece el contador en 5
+    mov esi, offset cadena ; Establece el puntero a la cadena
+    mov al, 'A'     ; Establece el valor a buscar en la cadena
+loop_start:
+    cmpsb           ; Compara el valor actual de la cadena con AL
+    loopne loop_start ; Repite el loop mientras ECX no sea cero y la comparación sea verdadera
+    ; Inserte aquí el código que se ejecutará después del loop
+```
+
+- **Instrucción LOOPNE**
+Propósito: Generar un ciclo en el programa, considerando el estado de ZF. Sintaxis y ejemplo:
+```
+    mov ecx, 10     ; Establece el contador en 10
+    mov esi, offset cadena ; Establece el puntero a la cadena
+    mov al, 'A'     ; Establece el valor a buscar en la cadena
+loop_start:
+    cmp byte ptr [esi], al ; Compara el valor actual de la cadena con AL
+    je loop_exit    ; Salta fuera del loop si la comparación es verdadera
+    inc esi         ; Incrementa el puntero de cadena
+    dec ecx         ; Decrementa el contador
+    loopne loop_start ; Repite el loop mientras ECX no sea cero y la comparación no sea verdadera
+loop_exit:
+```
+
+- **LOOPNE etiqueta**
+Esta instrucción decrementa en uno a CX y transfiere el flujo del programa solo si ZF es diferente a 0. Sintaxis y ejemplo
+```
+    mov ecx, 5      ; Establece el contador en 5
+    mov esi, offset cadena ; Establece el puntero a la cadena
+    mov al, 'A'     ; Establece el valor a buscar en la cadena
+loop_start:
+    cmpsb           ; Compara el valor actual de la cadena con AL
+    loopne loop_start ; Repite el loop mientras ECX no sea cero y la comparación no sea verdadera
+    ; Inserte aquí el código que se ejecutará después del loop
+```
+
 # 2.7 Incremento y decremento
+
+Son las instrucciones más básicas a la hora de hacer operaciones con registros: INC incrementa el valor de un registro, o de cualquier posición en memoria, en una unidad, y DEC lo decrementa
+
 # 2.8 Captura de cadenas con formato
 # 2.9 Instrucciones aritméticas
 # 2.10 Manipulación de la pila
