@@ -272,6 +272,26 @@ El comando **shl** en Ensamblador es una instrucción que realiza un desplazamie
 Para comprender un poco mejor lo mencionado anteriormente, en esta práctica vamos a hacer un programa en Ensamblador que desplace los bits hacia la izquierda haciendo uso de un operando a desplazar y nuestro contador. 
 
 ### Metodología
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/222870420-8ec7575a-496c-427b-a8b8-04db6e88f506.png" width=400>
+</p>
+
+**Section .data**
+
+Definimos las variables a utilizar para la ejecucion de este programa. En este caso solo definimos nuestras variables para realizar un salto de linea.
+
+**Section .bss**
+
+Definimos la variable **resultado**. AL definirla en esta seccion almacenamos un byte en memoria para el almacenamiento de la variable.
+
+**Section .text**
+Definimos el punto de entrada al programa e iniciamos la ejecucion. EMpezamos moviendo el valor 2 al registro **ebx**. Con la instruccion **shl ebx, 1** realizamos nuestro desplazamiento a la derecha en el mismo registro. Esto en terminos mas simples, **equivale a multiplicar por 2** por lo que ahora el registro ebx posee un valor de 4.
+
+COn la instruccion **add ebx, 48** sumamos un 48 al valor de ebx. Esto para que corresponda al valor ASCII del numero 4. Acto seguido, con la instruccion **mov [resultado],ebx** almacenamos el valor del registro ebx en nuestra variable **resultado**.
+
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
+
 ### Resultados
 ### Análisis
 ### Conclusiones
