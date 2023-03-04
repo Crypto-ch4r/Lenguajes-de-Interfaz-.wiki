@@ -448,7 +448,7 @@ Haciendo uso del número 4 llamamos a la función **write** del sistema para imp
 
 ### Análisis
 
-De acuerdo al valor que introducimos, el que nos imprima una p al correr el programa es bastante acertado. Esto sucede ya que el 128 almacenado en el registro **bl** equivale a 10000000 en binario. Al aplicar una rotación hacia la derecha el bit más significativo se mueve al **extremo menos significativo** mientras que los demás bits **se mueven hacia la derecha** por lo que al final tenemos como valor final un 64 (01000000 en binario). Después de realizar la suma del 48 nos queda un valor de 112 (01110000). en binario). Siendo el 112 correspondiente al carácter 'p' en la tabla ASCII.
+De acuerdo al valor que introducimos, el que nos imprima una p al correr el programa es bastante acertado. Esto sucede ya que el 128 almacenado en el registro **bl** equivale a 10000000 en binario. Al aplicar una rotación hacia la derecha el bit más significativo se mueve al **extremo menos significativo** mientras que los demás bits **se mueven hacia la derecha** por lo que al final tenemos como valor final un 64 (01000000 en binario). Después de realizar la suma del 48 nos queda un valor de 112 (01110000 en binario). Siendo el 112 correspondiente al carácter 'p' en la tabla ASCII.
 
 ### Conclusiones
 
