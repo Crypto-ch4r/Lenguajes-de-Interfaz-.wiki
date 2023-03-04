@@ -255,3 +255,8 @@ Fue una práctica sencilla de realizar, dividir un numero entero entre otro y qu
 ### Referencias
 
 - Lenguaje ensamblador. (s. f.). Departamento de Matemáticas. Recuperado 23 de febrero de 2023, de https://www.mat.uson.mx/lcota/Lenguaje%20ensamblador.htm
+
+## Práctica #7: Desplazamiento a la izquierda
+## Práctica #8: Desplazamiento a la derecha
+## Práctica #9: Rotación a la izquierda
+## Práctica #10: Rotación a la derecha
