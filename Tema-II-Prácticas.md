@@ -274,7 +274,7 @@ Para comprender un poco mejor lo mencionado anteriormente, en esta práctica vam
 ### Metodología
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/61950097/222872206-c9660e2e-d0f1-4eb7-9800-d03275f5959b.png" width=400>
+<img src="https://user-images.githubusercontent.com/61950097/222872940-ff631d21-391b-4217-9c40-fdf1ea737671.png" width=400>
 </p>
 
 **Section .data**
@@ -343,6 +343,11 @@ El objetivo de esta práctica es aprender y conocer el funcionamiento de uno de 
 El comando **rol** en Ensamblador es una instrucción que realiza un desplazamiento rotatorio hacia la izquierda de los bits de un operando. Esto significa que los bits se mueven una cierta cantidad de posiciones hacia la izquierda, y el bit más significativo se desplaza al **flag C** y al bit menos significativo del operando. El comando **rol** puede ser útil para realizar operaciones aritméticas como multiplicaciones o divisiones por potencias de dos con o sin signo. Para comprender un poco mejor, a continuación se realizará una práctica haciendo uso de este comando.
 
 ### Metodología
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/222872206-c9660e2e-d0f1-4eb7-9800-d03275f5959b.png" width=400>
+</p>
+
 ### Resultados
 ### Análisis
 ### Conclusiones
