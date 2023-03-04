@@ -279,18 +279,18 @@ Para comprender un poco mejor lo mencionado anteriormente, en esta práctica vam
 
 **Section .data**
 
-Definimos las variables a utilizar para la ejecucion de este programa. En este caso solo definimos nuestras variables para realizar un salto de linea.
+Definimos las variables a utilizar para la ejecución de este programa. En este caso solo definimos nuestras variables para realizar un salto de línea.
 
 **Section .bss**
 
-Definimos la variable **resultado**. AL definirla en esta seccion almacenamos un byte en memoria para el almacenamiento de la variable.
+Definimos la variable **resultado**. AL definirla en esta sección almacenamos un byte en memoria para el almacenamiento de la variable.
 
 **Section .text**
-Definimos el punto de entrada al programa e iniciamos la ejecucion. Empezamos moviendo el valor 2 al registro **ebx**. Con la instruccion **shl ebx, 1** realizamos nuestro desplazamiento a la izquierda en el mismo registro. Esto en terminos mas simples, **equivale a multiplicar por 2** por lo que ahora el registro ebx posee un valor de 4.
+Definimos el punto de entrada al programa e iniciamos la ejecución. Empezamos moviendo el valor 2 al registro **ebx**. Con la instrucción **shl ebx, 1** realizamos nuestro desplazamiento a la izquierda en el mismo registro. Esto en términos más simples, **equivale a multiplicar por 2** por lo que ahora el registro ebx posee un valor de 4.
 
-COn la instruccion **add ebx, 48** sumamos un 48 al valor de ebx. Esto para que corresponda al valor ASCII del numero 4. Acto seguido, con la instruccion **mov [resultado],ebx** almacenamos el valor del registro ebx en nuestra variable **resultado**.
+Con la instrucción **add ebx, 48** sumamos un 48 al valor de ebx. Esto para que corresponda al valor ASCII del número 4. Acto seguido, con la instrucción **mov [resultado],ebx** almacenamos el valor del registro ebx en nuestra variable **resultado**.
 
-Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Despues de esto, llamamos a nuestro salto de linea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Después de esto, llamamos a nuestro salto de línea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
 
 ### Resultados
 <p align="center">
@@ -299,11 +299,11 @@ Haciendo uso del número 4 llamamos a la función **write** del sistema para imp
 
 ### Análisis
 
-Obtuvimos como resultado lo que se esperaba, un 4 impreso en la consola del sistema. En comparacion a anteriores practicas, en esta se logro finalmente un salto de linea.
+Obtuvimos como resultado lo que se esperaba, un 4 impreso en la consola del sistema. En comparación a anteriores prácticas, en esta se logró finalmente un salto de línea.
 
 ### Conclusiones
 
-La practica se concluyo de manera exitosa y sin ningun contratiempo logrando un desplazamiento exitoso hacia la izquierda. La practica fue relativamente facil y el hecho de tener a la mano la tabla ASCII para poder imprimir correctamente los caracteres requeridos lo facilita aun mas.
+La práctica se concluyó de manera exitosa y sin ningún contratiempo logrando un desplazamiento exitoso hacia la izquierda. La práctica fue relativamente fácil y el hecho de tener a la mano la tabla ASCII para poder imprimir correctamente los caracteres requeridos lo facilita aún más.
 
 ### Referencias
 
@@ -332,18 +332,18 @@ Para comprender un poco mejor lo mencionado, en esta práctica vamos a hacer un 
 
 **Section .data**
 
-Definimos las variables a utilizar para la ejecucion de este programa. En este caso solo definimos nuestras variables para realizar un salto de linea.
+Definimos las variables a utilizar para la ejecución de este programa. En este caso solo definimos nuestras variables para realizar un salto de línea.
 
 **Section .bss**
 
-Definimos la variable **resultado**. AL definirla en esta seccion almacenamos un byte en memoria para el almacenamiento de la variable.
+Definimos la variable **resultado**. AL definirla en esta sección almacenamos un byte en memoria para el almacenamiento de la variable.
 
 **Section .text**
-Definimos el punto de entrada al programa e iniciamos la ejecucion. Empezamos moviendo el valor 2 al registro **ebx**. Con la instruccion **shr ebx, 1** realizamos nuestro desplazamiento a la derecha en el mismo registro. Esto en terminos mas simples, **equivale a dividir por 2** por lo que ahora el registro ebx posee un valor de 1.
+Definimos el punto de entrada al programa e iniciamos la ejecución. Empezamos moviendo el valor 2 al registro **ebx**. Con la instrucción **shr ebx, 1** realizamos nuestro desplazamiento a la derecha en el mismo registro. Esto en términos más simples, **equivale a dividir por 2** por lo que ahora el registro ebx posee un valor de 1.
 
-COn la instruccion **add ebx, 48** sumamos un 48 al valor de ebx. Esto para que corresponda al valor ASCII del numero 1. Acto seguido, con la instruccion **mov [resultado],ebx** almacenamos el valor del registro ebx en nuestra variable **resultado**.
+Con la instrucción **add ebx, 48** sumamos un 48 al valor de ebx. Esto para que corresponda al valor ASCII del número 1. Acto seguido, con la instrucción **mov [resultado],ebx** almacenamos el valor del registro ebx en nuestra variable **resultado**.
 
-Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Despues de esto, llamamos a nuestro salto de linea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Después de esto, llamamos a nuestro salto de línea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
 
 ### Resultados
 <p align="center">
@@ -351,11 +351,11 @@ Haciendo uso del número 4 llamamos a la función **write** del sistema para imp
 </p>
 
 ### Análisis
-Obtuvimos como resultado lo que se esperaba, un 1 impreso en la consola del sistema. Al ser una practica similar a la anterior no hubo muchas complicaciones.
+Obtuvimos como resultado lo que se esperaba, un 1 impreso en la consola del sistema. Al ser una práctica similar a la anterior no hubo muchas complicaciones.
 
 ### Conclusiones
 
-La practica se concluyo de manera exitosa y sin ningun contratiempo logrando un desplazamiento exitoso hacia la derecha. La practica fue bastante sencilla de realizas ya que es el mismo codigo que en la anterior con la unica diferencia en la instruccion para desplazar.
+La práctica se concluyó de manera exitosa y sin ningún contratiempo logrando un desplazamiento exitoso hacia la derecha. La práctica fue bastante sencilla de realizas ya que es el mismo código que en la anterior con la única diferencia en la instrucción para desplazar.
 
 ### Referencias
 
@@ -381,18 +381,18 @@ El comando **rol** en Ensamblador es una instrucción que realiza un desplazamie
 
 **Section .data**
 
-Definimos las variables a utilizar para la ejecucion de este programa. En este caso solo definimos nuestras variables para realizar un salto de linea.
+Definimos las variables a utilizar para la ejecución de este programa. En este caso solo definimos nuestras variables para realizar un salto de línea.
 
 **Section .bss**
 
-Definimos la variable **resultado**. AL definirla en esta seccion almacenamos un byte en memoria para el almacenamiento de la variable.
+Definimos la variable **resultado**. AL definirla en esta sección almacenamos un byte en memoria para el almacenamiento de la variable.
 
 **Section .text**
-Definimos el punto de entrada al programa e iniciamos la ejecucion. Con la instruccion **mov bl, 128** movemos el numero 128 al registro **BL**. Acto seguido, con la instruccion **rol bl, 1** realizamos una rotacion circular a la izquierda en dicho registro. Despues, sumamos 48 al registro bl despues de realizar la rotacion para poder convertirlo al valor correcto de acuerdo a la tabla ASCII. 
+Definimos el punto de entrada al programa e iniciamos la ejecución. Con la instrucción **mov bl, 128** movemos el numero 128 al registro **BL**. Acto seguido, con la instrucción **rol bl, 1** realizamos una rotación circular a la izquierda en dicho registro. Después, sumamos 48 al registro bl después de realizar la rotación para poder convertirlo al valor correcto de acuerdo a la tabla ASCII. 
 
-Acto seguido, con la instruccion **mov [resultado], bl** almacenamos el valor del registro bl en nuestra variable **resultado**.
+Acto seguido, con la instrucción **mov [resultado], bl** almacenamos el valor del registro bl en nuestra variable **resultado**.
 
-Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Despues de esto, llamamos a nuestro salto de linea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Después de esto, llamamos a nuestro salto de línea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
 
 ### Resultados
 <p align="center">
@@ -400,10 +400,10 @@ Haciendo uso del número 4 llamamos a la función **write** del sistema para imp
 </p>
 
 ### Análisis
-De acuerdo al valor que introducimos, el que nos imprima un 1 al correr el programa es bastante acertdado y lo esperado. Esto sucede ya que el 128 almacenado en el registro **bl** equivale a 10000000 en binario. Al aplicar una rotacion hacia la izquierda el bit mas significativo se mueve al **extremo derecho** por lo que al final tenemos como valor final un 1 (00000001 en binario).
+De acuerdo al valor que introducimos, el que nos imprima un 1 al correr el programa es bastante acertado y lo esperado. Esto sucede ya que el 128 almacenado en el registro **bl** equivale a 10000000 en binario. Al aplicar una rotación hacia la izquierda el bit más significativo se mueve al **extremo derecho** por lo que al final tenemos como valor final un 1 (00000001 en binario).
 
 ### Conclusiones
-Esta practica fue algo sencilla, no obstante, al estar manejando los numeros binarios esto aumenta un poco la dificultad al querer obtener como resultado algun numero o caracter en especifico.
+Esta práctica fue algo sencilla, no obstante, al estar manejando los números binarios esto aumenta un poco la dificultad al querer obtener como resultado algún número o carácter en específico.
 
 ### Referencias
 
@@ -427,18 +427,18 @@ El comando **ror** en Ensamblador es una instrucción que realiza un desplazamie
 
 **Section .data**
 
-Definimos las variables a utilizar para la ejecucion de este programa. En este caso solo definimos nuestras variables para realizar un salto de linea.
+Definimos las variables a utilizar para la ejecución de este programa. En este caso solo definimos nuestras variables para realizar un salto de línea.
 
 **Section .bss**
 
-Definimos la variable **resultado**. AL definirla en esta seccion almacenamos un byte en memoria para el almacenamiento de la variable.
+Definimos la variable **resultado**. AL definirla en esta sección almacenamos un byte en memoria para el almacenamiento de la variable.
 
 **Section .text**
-Definimos el punto de entrada al programa e iniciamos la ejecucion. Con la instruccion **mov bl, 128** movemos el numero 128 al registro **BL**. Acto seguido, con la instruccion **ror bl, 1** realizamos una rotacion circular a la derecha en dicho registro. Despues, sumamos 48 al registro bl despues de realizar la rotacion para poder convertirlo al valor correcto de acuerdo a la tabla ASCII. 
+Definimos el punto de entrada al programa e iniciamos la ejecución. Con la instrucción **mov bl, 128** movemos el numero 128 al registro **BL**. Acto seguido, con la instrucción **ror bl, 1** realizamos una rotación circular a la derecha en dicho registro. Después, sumamos 48 al registro bl después de realizar la rotación para poder convertirlo al valor correcto de acuerdo a la tabla ASCII. 
 
-Acto seguido, con la instruccion **mov [resultado], bl** almacenamos el valor del registro bl en nuestra variable **resultado**.
+Acto seguido, con la instrucción **mov [resultado], bl** almacenamos el valor del registro bl en nuestra variable **resultado**.
 
-Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Despues de esto, llamamos a nuestro salto de linea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Después de esto, llamamos a nuestro salto de línea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
 
 
 ### Resultados
@@ -448,11 +448,11 @@ Haciendo uso del número 4 llamamos a la función **write** del sistema para imp
 
 ### Análisis
 
-De acuerdo al valor que introducimos, el que nos imprima una p al correr el programa es bastante acertdado. Esto sucede ya que el 128 almacenado en el registro **bl** equivale a 10000000 en binario. Al aplicar una rotacion hacia la derecha el bit mas significativo se mueve al **extremo menos significativo** mientras que los demas bits **se mueven hacia la derecha** por lo que al final tenemos como valor final un 64 (01000000 en binario). Despues de realizar la suma del 48 nos queda un valor de 112 (01110000). en binario). Siendo el 112 correspondiente al caracter 'p' en la tabla ASCII.
+De acuerdo al valor que introducimos, el que nos imprima una p al correr el programa es bastante acertado. Esto sucede ya que el 128 almacenado en el registro **bl** equivale a 10000000 en binario. Al aplicar una rotación hacia la derecha el bit más significativo se mueve al **extremo menos significativo** mientras que los demás bits **se mueven hacia la derecha** por lo que al final tenemos como valor final un 64 (01000000 en binario). Después de realizar la suma del 48 nos queda un valor de 112 (01110000). en binario). Siendo el 112 correspondiente al carácter 'p' en la tabla ASCII.
 
 ### Conclusiones
 
-AL igual que con la practica anterior, esta practica fue relativamente sencilla aunque en lo personal algo confusa al estar tomando en cuenta la equivalencia de los numeros binarios para la realizacion de estas operaciones de desplazamiento.
+AL igual que con la practica anterior, esta práctica fue relativamente sencilla aunque en lo personal algo confusa al estar tomando en cuenta la equivalencia de los números binarios para la realización de estas operaciones de desplazamiento.
 
 ### Referencias
 
