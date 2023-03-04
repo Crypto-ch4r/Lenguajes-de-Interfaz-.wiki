@@ -274,7 +274,7 @@ Para comprender un poco mejor lo mencionado anteriormente, en esta práctica vam
 ### Metodología
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/61950097/222870420-8ec7575a-496c-427b-a8b8-04db6e88f506.png" width=400>
+<img src="https://user-images.githubusercontent.com/61950097/222872206-c9660e2e-d0f1-4eb7-9800-d03275f5959b.png" width=400>
 </p>
 
 **Section .data**
@@ -290,12 +290,25 @@ Definimos el punto de entrada al programa e iniciamos la ejecucion. EMpezamos mo
 
 COn la instruccion **add ebx, 48** sumamos un 48 al valor de ebx. Esto para que corresponda al valor ASCII del numero 4. Acto seguido, con la instruccion **mov [resultado],ebx** almacenamos el valor del registro ebx en nuestra variable **resultado**.
 
-Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Despues de esto, llamamos a nuestro salto de linea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
 
 ### Resultados
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/222872295-dad3351b-a0f7-48f4-9922-0a0ce925abad.png" width=700>
+</p>
+
 ### Análisis
+
+Obtuvimos como resultado lo que se esperaba, un 4 impreso en la consola del sistema. En comparacion a anteriores practicas, en esta se logro finalmente un salto de linea.
+
 ### Conclusiones
+
+La practica se concluyo de manera exitosa y sin ningun contratiempo logrando un desplazamiento exitoso hacia la izquierda. La practica fue relativamente facil y el hecho de tener a la mano la tabla ASCII para poder imprimir correctamente los caracteres requeridos lo facilita aun mas.
+
 ### Referencias
+
+2.14 Desplazamiento y rotación. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-14-desplazamiento-y-rotacion/
+Instrucciones de Desplazamiento, Rotación y Adeudos. (s. f.). http://hernandez-gonzalez-lenguajes.blogspot.com/2013/10/instrucciones-de-desplazamiento.html
 
 ## Práctica #8: Desplazamiento a la derecha
 ### Resumen
