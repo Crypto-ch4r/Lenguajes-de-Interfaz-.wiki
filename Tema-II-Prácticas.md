@@ -286,7 +286,7 @@ Definimos las variables a utilizar para la ejecucion de este programa. En este c
 Definimos la variable **resultado**. AL definirla en esta seccion almacenamos un byte en memoria para el almacenamiento de la variable.
 
 **Section .text**
-Definimos el punto de entrada al programa e iniciamos la ejecucion. EMpezamos moviendo el valor 2 al registro **ebx**. Con la instruccion **shl ebx, 1** realizamos nuestro desplazamiento a la derecha en el mismo registro. Esto en terminos mas simples, **equivale a multiplicar por 2** por lo que ahora el registro ebx posee un valor de 4.
+Definimos el punto de entrada al programa e iniciamos la ejecucion. Empezamos moviendo el valor 2 al registro **ebx**. Con la instruccion **shl ebx, 1** realizamos nuestro desplazamiento a la izquierda en el mismo registro. Esto en terminos mas simples, **equivale a multiplicar por 2** por lo que ahora el registro ebx posee un valor de 4.
 
 COn la instruccion **add ebx, 48** sumamos un 48 al valor de ebx. Esto para que corresponda al valor ASCII del numero 4. Acto seguido, con la instruccion **mov [resultado],ebx** almacenamos el valor del registro ebx en nuestra variable **resultado**.
 
@@ -325,10 +325,42 @@ El comando **shr** en Ensamblador es una instrucción que realiza un desplazamie
 Para comprender un poco mejor lo mencionado, en esta práctica vamos a hacer un programa en Ensamblador que desplace los bits hacia la derecha haciendo uso de un operando a desplazar y nuestro contador.
 
 ### Metodología
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/222872206-c9660e2e-d0f1-4eb7-9800-d03275f5959b.png" width=400>
+</p>
+
+**Section .data**
+
+Definimos las variables a utilizar para la ejecucion de este programa. En este caso solo definimos nuestras variables para realizar un salto de linea.
+
+**Section .bss**
+
+Definimos la variable **resultado**. AL definirla en esta seccion almacenamos un byte en memoria para el almacenamiento de la variable.
+
+**Section .text**
+Definimos el punto de entrada al programa e iniciamos la ejecucion. Empezamos moviendo el valor 2 al registro **ebx**. Con la instruccion **shr ebx, 1** realizamos nuestro desplazamiento a la derecha en el mismo registro. Esto en terminos mas simples, **equivale a dividir por 2** por lo que ahora el registro ebx posee un valor de 1.
+
+COn la instruccion **add ebx, 48** sumamos un 48 al valor de ebx. Esto para que corresponda al valor ASCII del numero 1. Acto seguido, con la instruccion **mov [resultado],ebx** almacenamos el valor del registro ebx en nuestra variable **resultado**.
+
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Despues de esto, llamamos a nuestro salto de linea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**
+
 ### Resultados
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/222873627-a8360e7f-c3ac-4edc-8f28-c1869fc155eb.png" width=700>
+</p>
+
 ### Análisis
+Obtuvimos como resultado lo que se esperaba, un 1 impreso en la consola del sistema. Al ser una practica similar a la anterior no hubo muchas complicaciones.
+
 ### Conclusiones
+
+La practica se concluyo de manera exitosa y sin ningun contratiempo logrando un desplazamiento exitoso hacia la derecha. La practica fue bastante sencilla de realizas ya que es el mismo codigo que en la anterior con la unica diferencia en la instruccion para desplazar.
+
 ### Referencias
+
+2.14 Desplazamiento y rotación. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-14-desplazamiento-y-rotacion/
+Instrucciones de Desplazamiento, Rotación y Adeudos. (s. f.). http://hernandez-gonzalez-lenguajes.blogspot.com/2013/10/instrucciones-de-desplazamiento.html
 
 ## Práctica #9: Rotación a la izquierda
 ### Resumen
@@ -343,10 +375,6 @@ El objetivo de esta práctica es aprender y conocer el funcionamiento de uno de 
 El comando **rol** en Ensamblador es una instrucción que realiza un desplazamiento rotatorio hacia la izquierda de los bits de un operando. Esto significa que los bits se mueven una cierta cantidad de posiciones hacia la izquierda, y el bit más significativo se desplaza al **flag C** y al bit menos significativo del operando. El comando **rol** puede ser útil para realizar operaciones aritméticas como multiplicaciones o divisiones por potencias de dos con o sin signo. Para comprender un poco mejor, a continuación se realizará una práctica haciendo uso de este comando.
 
 ### Metodología
-
-<p align="center">
-<img src="https://user-images.githubusercontent.com/61950097/222872206-c9660e2e-d0f1-4eb7-9800-d03275f5959b.png" width=400>
-</p>
 
 ### Resultados
 ### Análisis
