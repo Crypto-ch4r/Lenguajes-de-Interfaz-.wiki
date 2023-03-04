@@ -301,12 +301,30 @@ STOW [memoria], AX  ; Almacena el valor del registro AX en la dirección de memo
 
 ### ADC
 Adición con carreo. Lleva a cabo la suma de dos operandos y suma uno al resultado en caso de que la bandera CF esté activada, esto es, en caso de que exista acarreo. El resultado se guarda en el operando destino. Sintaxis y ejemplo:
+```
+ADC destino, origen
+ADC CX, BX   ; Suma el valor de BX con el valor de CX y el bit de acarreo, y almacena el resultado en CX
+```
 
 ### ADD
 Adición de los operandos. Suma los dos operandos y guarda el resultado en el operando destino. Sintaxis y ejemplo:
 ```
-ADC destino, origen
-ADC CX, BX   ; Suma el valor de BX con el valor de CX y el bit de acarreo, y almacena el resultado en CX
+section .data
+    var1 dd 5
+    var2 dd 10
+    result dd 0
+
+section .text
+    global _start
+
+_start:
+    mov eax, [var1]
+    add eax, [var2]
+    mov [result], eax
+    mov eax, 1
+    xor ebx, ebx
+    int 0x80
+
 ```
 
 ### DIV
