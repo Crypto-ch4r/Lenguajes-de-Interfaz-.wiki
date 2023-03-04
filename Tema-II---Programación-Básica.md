@@ -128,7 +128,7 @@ Los ciclos condicionales son estructuras de control de flujo que permiten a los 
 
 En muchos lenguajes de programación, el ciclo condicional más básico es la instrucción "if". La instrucción "if" evalúa una condición y, si la condición es verdadera, ejecuta un bloque de código específico. Si la condición es falsa, el bloque de código no se ejecuta. En algunos lenguajes de programación, también hay una instrucción "else" que permite ejecutar un bloque de código diferente si la condición evaluada en el "if" es falsa. Otra estructura de control de flujo común en los lenguajes de programación es la instrucción "switch". La instrucción "switch" permite evaluar una expresión y ejecutar diferentes bloques de código dependiendo del valor de la expresión. En ensamblador, tenemos los siguientes ciclos condicionales:
 
-- **LOOP etiqueta**
+### LOOP etiqueta
 La instrucción loop decrementa CX en 1, y transfiere el flujo del programa a la  etiqueta dada como operando si CX es diferente a 1. Sintaxis y ejemplo: 
 ```
   mov cx, 5       ; Establece el contador en 5
@@ -136,7 +136,7 @@ loop_start:
     ; Inserte aquí el código que se repetirá en el loop
     loop loop_start ; Repite el loop hasta que CX sea 0
 ```
-- **Instrucción LOOPE**
+### Instrucción LOOPE
 Propósito: Generar un ciclo en el programa considerando el estado de ZF. Sintaxis y ejemplo:
 ```
     mov ecx, 10     ; Establece el contador en 10
@@ -151,7 +151,7 @@ loop_start:
 loop_exit:
 ```
 
-- **LOOPE etiqueta**
+### LOOPE etiqueta
 Esta instrucción decrementa CX en 1. Si CX es diferente a cero y ZF es igual a 1, entonces el flujo del programa se transfiere a la etiqueta indicada como operando. Sintaxis y ejemplo:
 ```
     mov ecx, 5      ; Establece el contador en 5
@@ -163,7 +163,7 @@ loop_start:
     ; Inserte aquí el código que se ejecutará después del loop
 ```
 
-- **Instrucción LOOPNE**
+### Instrucción LOOPNE
 Propósito: Generar un ciclo en el programa, considerando el estado de ZF. Sintaxis y ejemplo:
 ```
     mov ecx, 10     ; Establece el contador en 10
@@ -178,7 +178,7 @@ loop_start:
 loop_exit:
 ```
 
-- **LOOPNE etiqueta**
+### LOOPNE etiqueta
 Esta instrucción decrementa en uno a CX y transfiere el flujo del programa solo si ZF es diferente a 0. Sintaxis y ejemplo
 ```
     mov ecx, 5      ; Establece el contador en 5
@@ -192,9 +192,111 @@ loop_start:
 
 # 2.7 Incremento y decremento
 
-Son las instrucciones más básicas a la hora de hacer operaciones con registros: INC incrementa el valor de un registro, o de cualquier posición en memoria, en una unidad, y DEC lo decrementa
+Son las instrucciones más básicas a la hora de hacer operaciones con registros: INC incrementa el valor de un registro, o de cualquier posición en memoria, en una unidad, y DEC lo decrementa. A continuación podemos apreciar su sintaxis y ejemplo de uso:
+
+### INC
+```
+    mov eax, 5      ; Establece el valor inicial de EAX en 5
+    inc eax         ; Incrementa el valor de EAX en 1
+    ; EAX ahora tiene un valor de 6
+```
+
+### DEC
+```
+    mov ebx, 6      ; Establece el valor inicial de EBX en 6
+    dec ebx         ; Decrementa el valor de EBX en 1
+    ; EBX ahora tiene un valor de 5
+```
 
 # 2.8 Captura de cadenas con formato
+
+La captura de cadenas con formato es una técnica utilizada en programación para leer datos de entrada en un formato específico. El capturar cadenas con formato permite el movimiento, comparación o búsqueda rápida entre bloques de datos, las instrucciones en Ensamblador son las siguientes:
+
+### MOVC
+Esta instrucción permite transferir un carácter de una cadena. Sintaxis y ejemplo: 
+```
+    MOVC destino, origen, condición
+    mov ecx, 0x12345678    ; Establece un valor inicial en el registro ECX
+    add ecx, 0x9ABCDEF0    ; Realiza una operación que establece la bandera "carry"
+    mov edx, [ebx]         ; Mueve el valor de la ubicación de memoria apuntada por EBX a EDX si se cumple la condición
+    movc eax, edx, carry   ; Mueve el valor de EDX a EAX solo si la bandera "carry" está establecida
+```
+
+### MOVW
+Esta instrucción permite transferir una palabra de una cadena. Sintaxis y ejemplo:
+```
+    MOVW destino, origen
+    movw ax, [0x1000]   ; Mueve un valor de 16 bits desde la ubicación de memoria 0x1000 al registro AX
+    movw [0x2000], ax   ; Mueve el valor almacenado en AX a la ubicación de memoria 0x2000
+```
+
+### CMPC
+Este comando es utilizado para comparar un carácter de una cadena. Sintaxis y ejemplo:
+```
+    mov eax, 0x12345678    ; Establece un valor inicial en el registro EAX
+    mov ebx, 0x87654321    ; Establece otro valor en el registro EBX
+    cmpc eax, ebx, less    ; Compara los valores de EAX y EBX y establece la bandera "less" si EAX es menor que EBX
+```
+
+### CMPW
+Esta instrucción es utilizada para comparar una palabra de una cadena. Sintaxis y ejemplo:
+```
+    mov ax, 0x1234    ; Establece un valor inicial en el registro AX
+    mov bx, 0x5678    ; Establece otro valor en el registro BX
+    cmpw ax, bx       ; Compara los valores de AX y BX y establece las banderas de estado apropiadas
+
+```
+
+### SCAC
+Esta instrucción permite buscar un carácter de una cadena. Sintaxis y ejemplo:
+```
+    mov esi, offset cadena  ; Establece la dirección de la cadena en el registro ESI
+    mov al, 'A'             ; Establece el byte buscado en el registro AL
+    scac esi, al            ; Escanea la cadena de datos buscando el byte 'A'
+    jnz no_encontrado       ; Salta a la etiqueta "no_encontrado" si el byte no se encontró
+    ; El byte 'A' fue encontrado en la cadena de datos
+    ; Código adicional aquí
+no_encontrado:
+    ; Código adicional aquí
+```
+
+### SCAW
+Esta instrucción se utiliza para buscar una palabra de una cadena. Sintaxis y ejemplo:
+```
+    mov esi, offset cadena  ; Establece la dirección de la cadena en el registro ESI
+    mov ax, 'AB'            ; Establece la palabra buscada en el registro AX
+    scaw esi, ax            ; Escanea la cadena de datos buscando la palabra "AB"
+    jnz no_encontrado       ; Salta a la etiqueta "no_encontrado" si la palabra no se encontró
+    ; La palabra "AB" fue encontrada en la cadena de datos
+    ; Código adicional aquí
+no_encontrado:
+    ; Código adicional aquí
+```
+
+### LODC
+Esta instrucción permite cargar un carácter de una cadena. Sintaxis y ejemplo:
+```
+LODC AX, 10  ; Carga el valor 10 en el registro AX
+```
+
+### LODW
+Esta instrucción es utilizada para cargar una palabra de una cadena Sintaxis y ejemplo:
+```
+LODW AX, [memoria]  ; Carga el valor de la palabra de memoria en el registro AX
+```
+
+### STOC
+Esta instrucción permite guardar un carácter de una cadena. Sintaxis y ejemplo:
+```
+STOC var, 5  ; Almacena el valor 5 en la dirección de memoria "var"
+```
+
+### STOW
+Esta instrucción es utilizada para guardar  una palabra de una cadena. Sintaxis y ejemplo:
+```
+STOW [memoria], AX  ; Almacena el valor del registro AX en la dirección de memoria "memoria"
+```
+
 # 2.9 Instrucciones aritméticas
 # 2.10 Manipulación de la pila
 # 2.11 Obtención de cadena con representación decimal
