@@ -12,7 +12,7 @@
 - :desktop_computer: [Práctica #6 - División en Ensamblador](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-6-divisi%C3%B3n-en-ensamblador)
 - :desktop_computer: [Práctica #7 - Desplazamiento a la izquierda](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-7-desplazamiento-a-la-izquierda)
 - :desktop_computer: [Práctica #8 - Desplazamiento a la derecha](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-8-desplazamiento-a-la-derecha)
-- :desktop_computer: [Práctica #9: Rotación a la izquierda](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-9-rotaci%C3%B3n-a-la-izquierda)
+- :desktop_computer: [Práctica #9 - Rotación a la izquierda](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-9-rotaci%C3%B3n-a-la-izquierda)
 - :desktop_computer: [Práctica #10 - Rotación a la derecha](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-10-rotaci%C3%B3n-a-la-derecha)
 
 ## Tema III - Modularización
