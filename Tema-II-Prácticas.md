@@ -375,11 +375,40 @@ El objetivo de esta práctica es aprender y conocer el funcionamiento de uno de 
 El comando **rol** en Ensamblador es una instrucción que realiza un desplazamiento rotatorio hacia la izquierda de los bits de un operando. Esto significa que los bits se mueven una cierta cantidad de posiciones hacia la izquierda, y el bit más significativo se desplaza al **flag C** y al bit menos significativo del operando. El comando **rol** puede ser útil para realizar operaciones aritméticas como multiplicaciones o divisiones por potencias de dos con o sin signo. Para comprender un poco mejor, a continuación se realizará una práctica haciendo uso de este comando.
 
 ### Metodología
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/222873864-34ffebee-4c5d-4c1d-8ea6-7104e93ccbfb.png" width=400>
+</p>
+
+**Section .data**
+
+Definimos las variables a utilizar para la ejecucion de este programa. En este caso solo definimos nuestras variables para realizar un salto de linea.
+
+**Section .bss**
+
+Definimos la variable **resultado**. AL definirla en esta seccion almacenamos un byte en memoria para el almacenamiento de la variable.
+
+**Section .text**
+Definimos el punto de entrada al programa e iniciamos la ejecucion. Con la instruccion **mov bl, 128** movemos el numero 128 al registro **BL**. Acto seguido, con la instruccion **rol bl, 1** realizamos una rotacion circular a la izquierda en dicho registro. Despues, sumamos 48 al registro bl despues de realizar la rotacion para poder convertirlo al valor correcto de acuerdo a la tabla ASCII. 
+
+Acto seguido, con la instruccion **mov [resultado], bl** almacenamos el valor del registro bl en nuestra variable **resultado**.
+
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Despues de esto, llamamos a nuestro salto de linea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
 
 ### Resultados
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/222874217-b99ac277-5a60-47fb-8f03-3bf0ed89e885.png" width=700>
+</p>
+
 ### Análisis
+De acuerdo al valor que introducimos, el que nos imprima un 1 al correr el programa es bastante acertdado y lo esperado. Esto sucede ya que el 128 almacenado en el registro **bl** equivale a 10000000 en binario. Al aplicar una rotacion hacia la izquierda el bit mas significativo se mueve al **extremo derecho** por lo que al final tenemos como valor final un 1 (00000001 en binario).
+
 ### Conclusiones
+Esta practica fue algo sencilla, no obstante, al estar manejando los numeros binarios esto aumenta un poco la dificultad al querer obtener como resultado algun numero o caracter en especifico.
+
 ### Referencias
+
+2.14 Desplazamiento y rotación. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-14-desplazamiento-y-rotacion/
+Instrucciones de Desplazamiento, Rotación y Adeudos. (s. f.). http://hernandez-gonzalez-lenguajes.blogspot.com/2013/10/instrucciones-de-desplazamiento.html
 
 ## Práctica #10: Rotación a la derecha
 ### Resumen
@@ -392,7 +421,40 @@ El objetivo de esta práctica es aprender y conocer el funcionamiento de uno de 
 El comando **ror** en Ensamblador es una instrucción que realiza un desplazamiento rotatorio hacia la derecha de los bits de un operando. Esto significa que los bits se mueven una cierta cantidad de posiciones hacia la derecha, y el bit menos significativo se desplaza al **flag C** y al bit más significativo del operando. El comando **ror** puede ser útil para realizar operaciones aritméticas como multiplicaciones o divisiones por potencias de dos con o sin signo. Para comprender un poco mejor, a continuación se realizará una práctica haciendo uso de este comando.
 
 ### Metodología
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/222873829-24899add-a962-43b7-b57e-cd4db400f69a.png" width=400>
+</p>
+
+**Section .data**
+
+Definimos las variables a utilizar para la ejecucion de este programa. En este caso solo definimos nuestras variables para realizar un salto de linea.
+
+**Section .bss**
+
+Definimos la variable **resultado**. AL definirla en esta seccion almacenamos un byte en memoria para el almacenamiento de la variable.
+
+**Section .text**
+Definimos el punto de entrada al programa e iniciamos la ejecucion. Con la instruccion **mov bl, 128** movemos el numero 128 al registro **BL**. Acto seguido, con la instruccion **ror bl, 1** realizamos una rotacion circular a la derecha en dicho registro. Despues, sumamos 48 al registro bl despues de realizar la rotacion para poder convertirlo al valor correcto de acuerdo a la tabla ASCII. 
+
+Acto seguido, con la instruccion **mov [resultado], bl** almacenamos el valor del registro bl en nuestra variable **resultado**.
+
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Despues de esto, llamamos a nuestro salto de linea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
+
+
 ### Resultados
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/222874421-20a95c67-638f-4d58-bb39-58247511e652.png" width=700>
+</p>
+
 ### Análisis
+
+De acuerdo al valor que introducimos, el que nos imprima una p al correr el programa es bastante acertdado. Esto sucede ya que el 128 almacenado en el registro **bl** equivale a 10000000 en binario. Al aplicar una rotacion hacia la derecha el bit mas significativo se mueve al **extremo menos significativo** mientras que los demas bits **se mueven hacia la derecha** por lo que al final tenemos como valor final un 64 (01000000 en binario). Despues de realizar la suma del 48 nos queda un valor de 112 (01110000). en binario). Siendo el 112 correspondiente al caracter 'p' en la tabla ASCII.
+
 ### Conclusiones
+
+AL igual que con la practica anterior, esta practica fue relativamente sencilla aunque en lo personal algo confusa al estar tomando en cuenta la equivalencia de los numeros binarios para la realizacion de estas operaciones de desplazamiento.
+
 ### Referencias
+
+2.14 Desplazamiento y rotación. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-14-desplazamiento-y-rotacion/
+Instrucciones de Desplazamiento, Rotación y Adeudos. (s. f.). http://hernandez-gonzalez-lenguajes.blogspot.com/2013/10/instrucciones-de-desplazamiento.html
