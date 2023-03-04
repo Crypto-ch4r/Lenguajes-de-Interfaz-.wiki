@@ -286,6 +286,7 @@ Definimos las variables a utilizar para la ejecución de este programa. En este 
 Definimos la variable **resultado**. AL definirla en esta sección almacenamos un byte en memoria para el almacenamiento de la variable.
 
 **Section .text**
+
 Definimos el punto de entrada al programa e iniciamos la ejecución. Empezamos moviendo el valor 2 al registro **ebx**. Con la instrucción **shl ebx, 1** realizamos nuestro desplazamiento a la izquierda en el mismo registro. Esto en términos más simples, **equivale a multiplicar por 2** por lo que ahora el registro ebx posee un valor de 4.
 
 Con la instrucción **add ebx, 48** sumamos un 48 al valor de ebx. Esto para que corresponda al valor ASCII del número 4. Acto seguido, con la instrucción **mov [resultado],ebx** almacenamos el valor del registro ebx en nuestra variable **resultado**.
@@ -339,6 +340,7 @@ Definimos las variables a utilizar para la ejecución de este programa. En este 
 Definimos la variable **resultado**. AL definirla en esta sección almacenamos un byte en memoria para el almacenamiento de la variable.
 
 **Section .text**
+
 Definimos el punto de entrada al programa e iniciamos la ejecución. Empezamos moviendo el valor 2 al registro **ebx**. Con la instrucción **shr ebx, 1** realizamos nuestro desplazamiento a la derecha en el mismo registro. Esto en términos más simples, **equivale a dividir por 2** por lo que ahora el registro ebx posee un valor de 1.
 
 Con la instrucción **add ebx, 48** sumamos un 48 al valor de ebx. Esto para que corresponda al valor ASCII del número 1. Acto seguido, con la instrucción **mov [resultado],ebx** almacenamos el valor del registro ebx en nuestra variable **resultado**.
@@ -388,6 +390,7 @@ Definimos las variables a utilizar para la ejecución de este programa. En este 
 Definimos la variable **resultado**. AL definirla en esta sección almacenamos un byte en memoria para el almacenamiento de la variable.
 
 **Section .text**
+
 Definimos el punto de entrada al programa e iniciamos la ejecución. Con la instrucción **mov bl, 128** movemos el numero 128 al registro **BL**. Acto seguido, con la instrucción **rol bl, 1** realizamos una rotación circular a la izquierda en dicho registro. Después, sumamos 48 al registro bl después de realizar la rotación para poder convertirlo al valor correcto de acuerdo a la tabla ASCII. 
 
 Acto seguido, con la instrucción **mov [resultado], bl** almacenamos el valor del registro bl en nuestra variable **resultado**.
@@ -434,6 +437,7 @@ Definimos las variables a utilizar para la ejecución de este programa. En este 
 Definimos la variable **resultado**. AL definirla en esta sección almacenamos un byte en memoria para el almacenamiento de la variable.
 
 **Section .text**
+
 Definimos el punto de entrada al programa e iniciamos la ejecución. Con la instrucción **mov bl, 128** movemos el numero 128 al registro **BL**. Acto seguido, con la instrucción **ror bl, 1** realizamos una rotación circular a la derecha en dicho registro. Después, sumamos 48 al registro bl después de realizar la rotación para poder convertirlo al valor correcto de acuerdo a la tabla ASCII. 
 
 Acto seguido, con la instrucción **mov [resultado], bl** almacenamos el valor del registro bl en nuestra variable **resultado**.
