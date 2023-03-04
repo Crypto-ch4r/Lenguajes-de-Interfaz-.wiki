@@ -257,6 +257,76 @@ Fue una práctica sencilla de realizar, dividir un numero entero entre otro y qu
 - Lenguaje ensamblador. (s. f.). Departamento de Matemáticas. Recuperado 23 de febrero de 2023, de https://www.mat.uson.mx/lcota/Lenguaje%20ensamblador.htm
 
 ## Práctica #7: Desplazamiento a la izquierda
+### Resumen
+
+En esta práctica hacemos uso del comando **shl** para realizar un desplazamiento hacia la izquierda e imprimimos el resultado en consola.
+
+### Objetivo
+
+El objetivo de esta práctica es comprender el funcionamiento, aprender y conocer las operaciones de desplazamiento en Ensamblador para obtener un valor binario con **shl**
+
+### Introducción
+
+El comando **shl** en Ensamblador es una instrucción que realiza un desplazamiento lógico hacia la izquierda de los bits de un operando. Esto significa que los bits se mueven una cierta cantidad de posiciones hacia la izquierda, y los bits más significativos se pierden mientras que los menos significativos se rellenan con ceros. El comando **shl** puede ser útil para realizar operaciones aritméticas como multiplicaciones o divisiones por potencias de dos. 
+
+Para comprender un poco mejor lo mencionado anteriormente, en esta práctica vamos a hacer un programa en Ensamblador que desplace los bits hacia la izquierda haciendo uso de un operando a desplazar y nuestro contador. 
+
+### Metodología
+### Resultados
+### Análisis
+### Conclusiones
+### Referencias
+
 ## Práctica #8: Desplazamiento a la derecha
+### Resumen
+
+En esta práctica hacemos uso del comando **shr** para realizar un desplazamiento hacia la izquierda e imprimimos el resultado en consola.
+
+### Objetivo
+
+El objetivo de esta práctica es comprender el funcionamiento, aprender y conocer las operaciones de desplazamiento en Ensamblador para obtener un valor binario con **shr**
+
+### Introducción
+El comando **shr** en Ensamblador es una instrucción que realiza un desplazamiento lógico hacia la derecha de los bits de un operando. Esto significa que los bits se mueven una cierta cantidad de posiciones hacia la derecha, y los bits menos significativos se pierden mientras que los más significativos se rellenan con ceros. El comando **shr** puede ser útil para realizar operaciones aritméticas como multiplicaciones o divisiones por potencias de dos.
+
+Para comprender un poco mejor lo mencionado, en esta práctica vamos a hacer un programa en Ensamblador que desplace los bits hacia la derecha haciendo uso de un operando a desplazar y nuestro contador.
+
+### Metodología
+### Resultados
+### Análisis
+### Conclusiones
+### Referencias
+
 ## Práctica #9: Rotación a la izquierda
+### Resumen
+En esta práctica hacemos uso del comando **rol** para realizar una rotación hacia la izquierda e imprimiendo el resultado de dicha rotación en consola.
+ 
+### Objetivo
+
+El objetivo de esta práctica es aprender y conocer el funcionamiento de uno de los comandos que conforman las instrucciones de corrimiento de Ensamblador.
+
+### Introducción
+
+El comando **rol** en Ensamblador es una instrucción que realiza un desplazamiento rotatorio hacia la izquierda de los bits de un operando. Esto significa que los bits se mueven una cierta cantidad de posiciones hacia la izquierda, y el bit más significativo se desplaza al **flag C** y al bit menos significativo del operando. El comando **rol** puede ser útil para realizar operaciones aritméticas como multiplicaciones o divisiones por potencias de dos con o sin signo. Para comprender un poco mejor, a continuación se realizará una práctica haciendo uso de este comando.
+
+### Metodología
+### Resultados
+### Análisis
+### Conclusiones
+### Referencias
+
 ## Práctica #10: Rotación a la derecha
+### Resumen
+En esta práctica hacemos uso del comando **ror** para realizar una rotación hacia la derecha e imprimiendo el resultado de dicha rotación en consola.
+ 
+### Objetivo
+El objetivo de esta práctica es aprender y conocer el funcionamiento de uno de los comandos que conforman las instrucciones de corrimiento de Ensamblador.
+
+### Introducción
+El comando **ror** en Ensamblador es una instrucción que realiza un desplazamiento rotatorio hacia la derecha de los bits de un operando. Esto significa que los bits se mueven una cierta cantidad de posiciones hacia la derecha, y el bit menos significativo se desplaza al **flag C** y al bit más significativo del operando. El comando **ror** puede ser útil para realizar operaciones aritméticas como multiplicaciones o divisiones por potencias de dos con o sin signo. Para comprender un poco mejor, a continuación se realizará una práctica haciendo uso de este comando.
+
+### Metodología
+### Resultados
+### Análisis
+### Conclusiones
+### Referencias
