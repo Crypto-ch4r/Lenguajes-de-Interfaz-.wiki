@@ -585,8 +585,8 @@ La prueba del programa consiste en verificar que el programa funcione sin errore
 - **Función 10h.** Lectura de un carácter del teclado.
 - **Función 11h.** Determina si está presente un carácter.
 
-- - **MOVS.** Mueve un byte, palabra o palabra doble desde una localidad en memoria direccionada por SI a otra localidad direccionada por DI.
+- **MOVS.** Mueve un byte, palabra o palabra doble desde una localidad en memoria direccionada por SI a otra localidad direccionada por DI.
 
-- - **LODS.** Carga desde una localidad de memoria direccionada por SI un byte en AL, una palabra en AX o una palabra doble en EAX.
+- **LODS.** Carga desde una localidad de memoria direccionada por SI un byte en AL, una palabra en AX o una palabra doble en EAX.
 
-- - **STOS.** Almacena el contenido de los registros AL, AX, o EAX en la memoria direccionada por SI.
+- **STOS.** Almacena el contenido de los registros AL, AX, o EAX en la memoria direccionada por SI.
