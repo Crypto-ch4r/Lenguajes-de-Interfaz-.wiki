@@ -462,3 +462,15 @@ AL igual que con la practica anterior, esta práctica fue relativamente sencilla
 
 2.14 Desplazamiento y rotación. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-14-desplazamiento-y-rotacion/
 Instrucciones de Desplazamiento, Rotación y Adeudos. (s. f.). http://hernandez-gonzalez-lenguajes.blogspot.com/2013/10/instrucciones-de-desplazamiento.html
+
+# Práctica #11: Entrada de datos en consola
+### Resumen
+
+En esta práctica desarrollamos un programa en Ensamblador que permite al usuario ingresar un dato numérico por medio del teclado de la computadora, al final nuestro programa mostrará en consola el número ingresado.
+### Objetivo
+### Introducción
+### Metodología
+### Resultados
+### Análisis
+### Conclusiones
+### Referencias
