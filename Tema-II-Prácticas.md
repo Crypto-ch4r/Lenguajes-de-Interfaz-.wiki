@@ -463,14 +463,56 @@ AL igual que con la practica anterior, esta práctica fue relativamente sencilla
 2.14 Desplazamiento y rotación. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-14-desplazamiento-y-rotacion/
 Instrucciones de Desplazamiento, Rotación y Adeudos. (s. f.). http://hernandez-gonzalez-lenguajes.blogspot.com/2013/10/instrucciones-de-desplazamiento.html
 
-# Práctica #11: Entrada de datos en consola
+## Práctica #11: Entrada de datos en consola
 ### Resumen
 
 En esta práctica desarrollamos un programa en Ensamblador que permite al usuario ingresar un dato numérico por medio del teclado de la computadora, al final nuestro programa mostrará en consola el número ingresado.
+
 ### Objetivo
+
+Leer datos por medio del teclado de la computadora y hacer uso de dichos datos.
+
 ### Introducción
+
+En esta práctica hacemos uso del teclado para leer y guardar datos en variables, contrario a prácticas anteriores donde estos eran precargados con anticipación en el código y limitaban la interacción del usuario con el programa. Para ello, se ejecutara el programa en la consola y se utilizaran llamadas al sistema para realizar operaciones de E/S.
+
 ### Metodología
+
+**Section .data**
+
+Definimos las variables a utilizar para la ejecución de este programa. A continuación se explica a continuación que y que fue definido en esta sección:
+
+- **Msg1:** Es una cadena de caracteres que fue definida para contener el mensaje "Introducir un numero" y un carácter de salto de línea (representado por 10 en código ASCII).
+
+- **Msg1Len:** Es una constante que definimos haciendo uso del operador equ, fue hecha para almacenar la longitud de la cadena Msg1.
+
+- **Msg2:** Es una cadena de caracteres que fue definida para contener el mensaje "El número que ingresaste es: ".
+
+- **Msg2Len:** Es una constante que definimos haciendo uso del operador equ, fue hecha para almacenar la longitud de la cadena Msg2.
+
+- **Msg3:** Es un carácter para definir un salto de línea.
+
+- **numero:** Es una variable que se utiliza para almacenar el número ingresado por el usuario.
+
+**Section .text**
+
+Definimos el punto de entrada al programa e iniciamos la ejecución. Con la instrucción **mov eax, 4** cargamos el valor 4 en el registro eax para indicar que vamos a realizar una llamada al sistema para imprimir un mensaje en la salida estándar.
+
+Acto seguido, con la instrucción **mov ebx, 1** cargamos el valor 1 en el registro ebx para indicar que se imprimirá en la salida estándar. Después, con la instrucción **mov ecx, Msg1** vamos a cargar la dirección de la memoria de la cadena Msg1 en el registro ecx para eventualmente va a pasarse a la llamada al sistema.
+
+Con la instrucción *edx, Msg1Len* cargamos el valor de la constante mencionada en dicha instrucción en el registro edx, con esto estamos indicando la longitud del mensaje a imprimir. Después con la instrucción 0x80 realizamos la llamada al sistema para que imprima el mensaje en pantalla. Después tenemos instrucciones similares a continuación que hacen el mismo procedimiento explicado aquí solamente que con las variables Msg2, Msg3 y el número que se ingrese por medio del teclado.
+
+Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
+
 ### Resultados
+
 ### Análisis
+
+Con este código, cambiamos finalmente la metodología que hemos estado llevando hasta el momento en relación con las prácticas anteriores en Ensamblador y abre la posibilidad a crear programas similares a los anteriores o más complejos con datos ingresados por los mismos usuarios.
+
 ### Conclusiones
+
+La práctica se completó de manera exitosa, se ha aprendido como leer datos por medio de una entrada por parte del usuario en el teclado. Como se mencionó anteriormente, este código abre las posibilidades a empezar con programas más complejos y a recrear los anteriores pero esta vez añadiendo entradas por medio del teclado.
+
 ### Referencias
+- N/A.
