@@ -478,6 +478,14 @@ En esta práctica hacemos uso del teclado para leer y guardar datos en variables
 
 ### Metodología
 
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/224463513-69d28b55-2a82-4f10-a135-eba28cd9e8e7.png" width=400>
+</p>
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/224463523-f091b834-72e2-4c1b-a29d-e8571aa91133.png" width=400>
+</p>
+
 **Section .data**
 
 Definimos las variables a utilizar para la ejecución de este programa. A continuación se explica a continuación que y que fue definido en esta sección:
@@ -505,6 +513,9 @@ Con la instrucción *edx, Msg1Len* cargamos el valor de la constante mencionada 
 Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
 
 ### Resultados
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/224463657-f92fa706-86d3-4969-8c33-70b2bcc26d49.png" width=700>
+</p>
 
 ### Análisis
 
