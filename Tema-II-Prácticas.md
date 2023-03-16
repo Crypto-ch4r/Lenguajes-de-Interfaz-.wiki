@@ -530,4 +530,50 @@ La práctica se completó de manera exitosa, se ha aprendido como leer datos por
 
 ## Práctica #12: Saltos incondicionales
 ### Resumen
-### 
+En esta práctica realizaremos un programa en Ensamblador en el que haremos uso por primera vez de los saltos incondicionales. 
+
+### Objetivo
+El objetivo de esta práctica, es conocer a fondo la instrucción **jmp** y como utilizarla para nuestros programas en Ensamblador para poder ceder el control a otra sección de nuestro código.
+
+### Introducción
+Los saltos incondicionales se realizan **siempre** que se ejecuta la instrucción y no depende de ninguna condición como su nombre lo indica. Estos hacen que el programa salte a una nueva dirección y son utilizados para creas bucles, subrutinas, estructuras de selección múltiple, etc.  A continuación, se presenta como se hizo uso de esta instrucción:
+
+### Metodología
+### Resultados
+### Análisis
+### Conclusiones
+
+## Práctica #13: Saltos condicionales
+### Resumen
+En esta práctica realizaremos un programa en Ensamblador en el que haremos uso por primera vez de los saltos condicionales. 
+
+### Objetivo
+El objetivo de esta práctica, es conocer a fondo la instrucción **jcc** y como utilizarla para nuestros programas en Ensamblador para poder ceder el control a otra sección de nuestro código.
+
+### Introducción
+Los saltos condicionales son instrucciones que hacen que el programa salte a una dirección nueva solo si se cumple determinada condición. Se usan para crear estructuras de selección simple o múltiple, como IF o SWITCH. A continuación, se presenta como se hizo uso de esta instrucción:
+
+### Metodología
+### Resultados
+### Análisis
+### Conclusiones
+
+## Práctica #14: División con entrada de teclado.
+### Resumen
+
+En esta práctica hacemos una fusión de la práctica #11 (entrada de datos por teclado) y la práctica #6 (división) para lograr hacer una división usando números introducidos por el usuario.
+
+### Objetivo
+
+El objetivo de esta práctica es comenzar a realizar programas más complejos en Ensamblador, haciendo uso del conocimiento adquirido en prácticas anteriores.
+
+### Introducción
+
+Para esta práctica haremos nuevamente uso de la entrada por medio del teclado, esto con el objetivo de obtener números por medio del usuario y hacer la división entre los mismos. Nos apoyaremos de las prácticas #6 y #11 para la realización de esta práctica.
+
+### Metodología
+### Resultados
+### Análisis
+### Conclusiones
+
+La práctica se concluyó de manera exitosa, logrando aplicar conocimientos de prácticas anteriores y subiendo un poco la complejidad de la practicas que realizamos.  En lo personal creo que es un buen inicio para dar pie a empezar a hacer programas mucho más complejos en los que podamos aplicar lo que se ha aprendido hasta el momento.
