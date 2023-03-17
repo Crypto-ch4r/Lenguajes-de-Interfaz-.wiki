@@ -570,7 +570,7 @@ NA.
 En esta práctica realizaremos un programa en Ensamblador en el que haremos uso por primera vez de los saltos condicionales. 
 
 ### Objetivo
-El objetivo de esta práctica, es conocer a fondo la instrucción **jcc** y como utilizarla para nuestros programas en Ensamblador para poder ceder el control a otra sección de nuestro código.
+El objetivo de esta práctica, es conocer a fondo la instrucción **je** y como utilizarla para nuestros programas en Ensamblador para poder ceder el control a otra sección de nuestro código.
 
 ### Introducción
 Los saltos condicionales son instrucciones que hacen que el programa salte a una dirección nueva solo si se cumple determinada condición. Se usan para crear estructuras de selección simple o múltiple, como IF o SWITCH. A continuación, se presenta como se hizo uso de esta instrucción:
@@ -634,7 +634,7 @@ Haciendo uso del número 4 llamamos a la función **write** del sistema para imp
 ### Resultados
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/61950097/225790510-26eca7ab-5611-4820-96b0-b3f3b2a94487.png" width=700>
+<img src="https://user-images.githubusercontent.com/61950097/225791193-174b0b4d-124c-41c1-a4d8-413bbb8a1585.png" width=700>
 </p>
 
 ### Análisis
