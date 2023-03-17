@@ -544,9 +544,9 @@ Los saltos incondicionales se realizan **siempre** que se ejecuta la instrucció
 <img src="https://user-images.githubusercontent.com/61950097/225779272-6d10d541-1077-47ae-b6b2-7d3bd4f94d24.png" width=400>
 </p>
 
-Empezamos definiendo nuestra secci[on de datos, donde vamos a definir dos cadenas de texto que contienen **"Etiqueta 1"** y **"Etiqueta 2"** seguidas de los caracteres 10 y 13 para realizar un salto de linea y finalizar la linea. Despues de ello, definimos dos constantes **lonmsg1** y **lonmsg2** usando **equ**, con ellas determinamos la longitud de nuestras cadenas en lineas mas adelante. Adicionalmente definimos una seccion bss para reservar memoria para datos no inicializados aunque en esta ocasion no estamos haciendo uso de ella. 
+Empezamos definiendo nuestra sección de datos, donde vamos a definir dos cadenas de texto que contienen **"Etiqueta 1"** y **"Etiqueta 2"** seguidas de los caracteres 10 y 13 para realizar un salto de línea y finalizar la línea. Después de ello, definimos dos constantes **lonmsg1** y **lonmsg2** usando **equ**, con ellas determinamos la longitud de nuestras cadenas en líneas más adelante. Adicionalmente definimos una sección bss para reservar memoria para datos no inicializados aunque en esta ocasión no estamos haciendo uso de ella. 
 
-Definimos el punto de entrada al programa con **_start**, empezamos ejecutando la primera instruccion para hacer un salto incondicional a la seccion **etiqueta2**, esta funcion imprime la cadena "etiqueta 2" al igual que la seccion **etiqueta1** que en su lugar solamente imprime "etiqueta 1".
+Definimos el punto de entrada al programa con **_start**, empezamos ejecutando la primera instrucción para hacer un salto incondicional a la sección **etiqueta2**, esta función imprime la cadena "etiqueta 2" al igual que la sección **etiqueta1** que en su lugar solamente imprime "etiqueta 1".
 
 Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Después de esto, llamamos a nuestro salto de línea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
 
@@ -557,10 +557,10 @@ Haciendo uso del número 4 llamamos a la función **write** del sistema para imp
 </p>
 
 ### Análisis
-La practica pudo completarse de manera exitosa y obteniendo los resultados esperados demostrando la funcionalidad que podemos tener en nuestro codigo al implementar los saltos incondicionales asi como tambien aprender mejor como es que se funcionan e imaginar como podriamos aplicarlos en situaciones mas complejas.
+La practica pudo completarse de manera exitosa y obteniendo los resultados esperados demostrando la funcionalidad que podemos tener en nuestro código al implementar los saltos incondicionales así como también aprender mejor como es que se funcionan e imaginar como podríamos aplicarlos en situaciones más complejas.
 
 ### Conclusiones
-Se ha aprendido como hacer uso de la instruccion "jmp" para poder hacer saltos a etiquetas en especifico de nuestro codigo y continuar con la ejecucion del programa. Esta fue una buena practica introductoria a los saltos de esta naturaleza debido a su sencillez.
+Se ha aprendido como hacer uso de la instrucción "jmp" para poder hacer saltos a etiquetas en específico de nuestro código y continuar con la ejecución del programa. Esta fue una buena práctica introductoria a los saltos de esta naturaleza debido a su sencillez.
 
 ### Referencias
 NA.
@@ -581,9 +581,9 @@ Los saltos condicionales son instrucciones que hacen que el programa salte a una
 <img src="https://user-images.githubusercontent.com/61950097/225784326-da4a3931-ee9f-49e3-b286-a11a16948e9d.png" width=400>
 </p>
 
-Empezamos definiendo en nuestra seccion **.data** una cadena de caracteres bajo el nombre "msg" que contendra un mensaje de error que se desplegara en caso de que nuestro segundo numero sea cero. Junto a esta cadena, definimos **lonmsg** que vendria siendo la longitud correspondiente de nuestro mensaje de error. Acto seguido, en la seccion **.bss** reservamos un byte de memoria para almacenar el resultado de la division. 
+Empezamos definiendo en nuestra sección **.data** una cadena de caracteres bajo el nombre "msg" que contendrá un mensaje de error que se desplegara en caso de que nuestro segundo número sea cero. Junto a esta cadena, definimos **lonmsg** que vendría siendo la longitud correspondiente de nuestro mensaje de error. Acto seguido, en la sección **.bss** reservamos un byte de memoria para almacenar el resultado de la división. 
 
-Despues de ello, empezamos a definir el punto de entrada a nuestro codigo, en primer lugar tenemos un conjunto de instrucciones que se encargaran de mover los valores a los registros necesarios para realizar la operacion arimetica. Movemos el valor 2 al registro ebx siendo en este caso el divisor de la operacion. Luego, se realiza una comparación para determinar si el divisor es cero. Si es así, salta a la etiqueta "escero" que muestra el mensaje de error. En caso contrario se ejecuta la instrucción "div ebx", que divide el valor almacenado en el registro eax por el valor almacenado en ebx. Después de la división, se agrega el valor 48 al registro ebx para convertir el resultado de la división en un carácter ASCII correspondiente al dígito numérico obtenido. El resultado se almacena en la memoria reservada en la sección .bss.
+Después de ello, empezamos a definir el punto de entrada a nuestro código, en primer lugar tenemos un conjunto de instrucciones que se encargaran de mover los valores a los registros necesarios para realizar la operación aritmética. Movemos el valor 2 al registro ebx siendo en este caso el divisor de la operación. Luego, se realiza una comparación para determinar si el divisor es cero. Si es así, salta a la etiqueta "escero" que muestra el mensaje de error. En caso contrario se ejecuta la instrucción "div ebx", que divide el valor almacenado en el registro eax por el valor almacenado en ebx. Después de la división, se agrega el valor 48 al registro ebx para convertir el resultado de la división en un carácter ASCII correspondiente al dígito numérico obtenido. El resultado se almacena en la memoria reservada en la sección .bss.
 
 Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Después de esto, llamamos a nuestro salto de línea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
 
@@ -594,10 +594,10 @@ Haciendo uso del número 4 llamamos a la función **write** del sistema para imp
 </p>
 
 ### Análisis
-La practica pudo completarse de manera exitosa y obteniendo los resultados esperados demostrando la funcionalidad que podemos tener en nuestro codigo al implementar los saltos condicionales para evitar errores, siendo en este caso que si llega un cero desvia el flujo del programa para imprimir el mensaje de error y evitar una division entre cero.
+La práctica pudo completarse de manera exitosa y obteniendo los resultados esperados demostrando la funcionalidad que podemos tener en nuestro código al implementar los saltos condicionales para evitar errores, siendo en este caso que si llega un cero desvía el flujo del programa para imprimir el mensaje de error y evitar una división entre cero.
 
 ### Conclusiones
-Durante el desarrollo de esta practica pudimos ver y aplicar el uso de varias instrucciones para desarrollar un programa sencillo aplicando los saltos condicionales que como se menciono anteriormente, son capaces de desviar el flujo del programa siempre y cuando se cumplan determinadas condiciones. Podemos concluir que los saltos pueden ser bastante utilies a la hora de programar en ensamblador.
+Durante el desarrollo de esta práctica pudimos ver y aplicar el uso de varias instrucciones para desarrollar un programa sencillo aplicando los saltos condicionales que como se mencionó anteriormente, son capaces de desviar el flujo del programa siempre y cuando se cumplan determinadas condiciones. Podemos concluir que los saltos pueden ser bastante útiles a la hora de programar en ensamblador.
 
 ### Referencias
 NA.
@@ -638,7 +638,7 @@ Haciendo uso del número 4 llamamos a la función **write** del sistema para imp
 </p>
 
 ### Análisis
-Obtuvimos los resultados esperados en estra sencilla pero algo compleja practica que nos permitio aplicar lo que hemos aprendido de practicas anteriores. Tuvo su grado de complejidad (sobretodo con lo de la entrada en ASCII) pero al final todo pudo concluir de manera exitosa.
+Obtuvimos los resultados esperados en esta sencilla pero algo compleja practica que nos permitió aplicar lo que hemos aprendido de prácticas anteriores. Tuvo su grado de complejidad (sobre todo con lo de la entrada en ASCII) pero al final todo pudo concluir de manera exitosa.
 
 ### Conclusiones
 La práctica se concluyó de manera exitosa, logrando aplicar conocimientos de prácticas anteriores y subiendo un poco la complejidad de la practicas que realizamos.  En lo personal creo que es un buen inicio para dar pie a empezar a hacer programas mucho más complejos en los que podamos aplicar lo que se ha aprendido hasta el momento.
