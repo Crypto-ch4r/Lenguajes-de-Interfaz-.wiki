@@ -539,9 +539,31 @@ El objetivo de esta práctica, es conocer a fondo la instrucción **jmp** y como
 Los saltos incondicionales se realizan **siempre** que se ejecuta la instrucción y no depende de ninguna condición como su nombre lo indica. Estos hacen que el programa salte a una nueva dirección y son utilizados para creas bucles, subrutinas, estructuras de selección múltiple, etc.  A continuación, se presenta como se hizo uso de esta instrucción:
 
 ### Metodología
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/225779272-6d10d541-1077-47ae-b6b2-7d3bd4f94d24.png" width=400>
+</p>
+
+Empezamos definiendo nuestra secci[on de datos, donde vamos a definir dos cadenas de texto que contienen **"Etiqueta 1"** y **"Etiqueta 2"** seguidas de los caracteres 10 y 13 para realizar un salto de linea y finalizar la linea. Despues de ello, definimos dos constantes **lonmsg1** y **lonmsg2** usando **equ**, con ellas determinamos la longitud de nuestras cadenas en lineas mas adelante. Adicionalmente definimos una seccion bss para reservar memoria para datos no inicializados aunque en esta ocasion no estamos haciendo uso de ella. 
+
+Definimos el punto de entrada al programa con **_start**, empezamos ejecutando la primera instruccion para hacer un salto incondicional a la seccion **etiqueta2**, esta funcion imprime la cadena "etiqueta 2" al igual que la seccion **etiqueta1** que en su lugar solamente imprime "etiqueta 1".
+
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Después de esto, llamamos a nuestro salto de línea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
+
 ### Resultados
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/225779601-9d89c6a6-c636-4c90-ba1c-2a4002bbffc5.png" width=700>
+</p>
+
 ### Análisis
+La practica pudo completarse de manera exitosa y obteniendo los resultados esperados demostrando la funcionalidad que podemos tener en nuestro codigo al implementar los saltos incondicionales asi como tambien aprender mejor como es que se funcionan e imaginar como podriamos aplicarlos en situaciones mas complejas.
+
 ### Conclusiones
+Se ha aprendido como hacer uso de la instruccion "jmp" para poder hacer saltos a etiquetas en especifico de nuestro codigo y continuar con la ejecucion del programa. Esta fue una buena practica introductoria a los saltos de esta naturaleza debido a su sencillez.
+
+### Referencias
+NA.
 
 ## Práctica #13: Saltos condicionales
 ### Resumen
@@ -554,9 +576,31 @@ El objetivo de esta práctica, es conocer a fondo la instrucción **jcc** y como
 Los saltos condicionales son instrucciones que hacen que el programa salte a una dirección nueva solo si se cumple determinada condición. Se usan para crear estructuras de selección simple o múltiple, como IF o SWITCH. A continuación, se presenta como se hizo uso de esta instrucción:
 
 ### Metodología
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/225784326-da4a3931-ee9f-49e3-b286-a11a16948e9d.png" width=400>
+</p>
+
+Empezamos definiendo en nuestra seccion **.data** una cadena de caracteres bajo el nombre "msg" que contendra un mensaje de error que se desplegara en caso de que nuestro segundo numero sea cero. Junto a esta cadena, definimos **lonmsg** que vendria siendo la longitud correspondiente de nuestro mensaje de error. Acto seguido, en la seccion **.bss** reservamos un byte de memoria para almacenar el resultado de la division. 
+
+Despues de ello, empezamos a definir el punto de entrada a nuestro codigo, en primer lugar tenemos un conjunto de instrucciones que se encargaran de mover los valores a los registros necesarios para realizar la operacion arimetica. Movemos el valor 2 al registro ebx siendo en este caso el divisor de la operacion. Luego, se realiza una comparación para determinar si el divisor es cero. Si es así, salta a la etiqueta "escero" que muestra el mensaje de error. En caso contrario se ejecuta la instrucción "div ebx", que divide el valor almacenado en el registro eax por el valor almacenado en ebx. Después de la división, se agrega el valor 48 al registro ebx para convertir el resultado de la división en un carácter ASCII correspondiente al dígito numérico obtenido. El resultado se almacena en la memoria reservada en la sección .bss.
+
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Después de esto, llamamos a nuestro salto de línea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
+
 ### Resultados
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/225784430-dd416a30-1afd-4ce7-bc47-a47861f44d1f.png" width=700>
+</p>
+
 ### Análisis
+La practica pudo completarse de manera exitosa y obteniendo los resultados esperados demostrando la funcionalidad que podemos tener en nuestro codigo al implementar los saltos condicionales para evitar errores, siendo en este caso que si llega un cero desvia el flujo del programa para imprimir el mensaje de error y evitar una division entre cero.
+
 ### Conclusiones
+Durante el desarrollo de esta practica pudimos ver y aplicar el uso de varias instrucciones para desarrollar un programa sencillo aplicando los saltos condicionales que como se menciono anteriormente, son capaces de desviar el flujo del programa siempre y cuando se cumplan determinadas condiciones. Podemos concluir que los saltos pueden ser bastante utilies a la hora de programar en ensamblador.
+
+### Referencias
+NA.
 
 ## Práctica #14: División con entrada de teclado.
 ### Resumen
@@ -572,8 +616,32 @@ El objetivo de esta práctica es comenzar a realizar programas más complejos en
 Para esta práctica haremos nuevamente uso de la entrada por medio del teclado, esto con el objetivo de obtener números por medio del usuario y hacer la división entre los mismos. Nos apoyaremos de las prácticas #6 y #11 para la realización de esta práctica.
 
 ### Metodología
-### Resultados
-### Análisis
-### Conclusiones
 
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/225788204-d5739742-738a-4491-971f-158eb6f71e32.png" width=400>
+</p>
+
+El programa comienza definiendo algunas variables en la sección **.data** y **.bss**. En **.data**, se definen dos mensajes de texto. **Msg1** es un mensaje que se mostrará al usuario para solicitar un número. **msg** es un mensaje que se mostrará en caso de que el usuario ingrese cero. En **.bss**, se definen dos variables: **Numero** y **resultado**. **Numero** es donde se almacenará el número ingresado por el usuario, y "resultado" es donde se almacenará el resultado de la división.
+
+El punto de entrada es **_start**. El primer bloque de código muestra el mensaje **Msg1** para solicitar un número al usuario. Esto se hace llamando a la función del sistema para escribir en la salida estándar (**mov eax, 4** y **int 0x80**). El siguiente bloque de código lee un solo byte (un número) desde la entrada estándar (**mov eax, 3** y **int 0x80**) y lo almacena en **Numero**.
+
+Luego, el programa convierte el número ingresado en un valor entero mediante **sub eax, 48** (debido a que la entrada es un valor ASCII). A continuación, el programa verifica si el número ingresado es cero **(cmp ebx, 0)**. Si es cero, salta a la etiqueta **escero** y muestra el mensaje de error **msg** en la salida estándar.
+
+Si el número ingresado es distinto de **cero**, el programa divide el número entre dos (**div ebx**). El resultado de la división se almacena en **eax**, que luego se convierte de nuevo a un valor ASCII mediante **add eax, 48**. Finalmente, el programa muestra el resultado de la división en la salida estándar mediante **mov eax, 4** y **int 0x80**.
+
+Haciendo uso del número 4 llamamos a la función **write** del sistema para imprimir el resultado, con el 1 llamamos a la función **exit** y finalmente **int 0x80** para invocar la interrupción en el sistema y llamar a la función de escribir. Después de esto, llamamos a nuestro salto de línea nuevamente con las funciones write y exit. Terminamos el programa con la función exit para finalizarlo y cargamos antes de salir los valores 1 y 0 en los registros **eax** y **ebx**.
+
+### Resultados
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/61950097/225790510-26eca7ab-5611-4820-96b0-b3f3b2a94487.png" width=700>
+</p>
+
+### Análisis
+Obtuvimos los resultados esperados en estra sencilla pero algo compleja practica que nos permitio aplicar lo que hemos aprendido de practicas anteriores. Tuvo su grado de complejidad (sobretodo con lo de la entrada en ASCII) pero al final todo pudo concluir de manera exitosa.
+
+### Conclusiones
 La práctica se concluyó de manera exitosa, logrando aplicar conocimientos de prácticas anteriores y subiendo un poco la complejidad de la practicas que realizamos.  En lo personal creo que es un buen inicio para dar pie a empezar a hacer programas mucho más complejos en los que podamos aplicar lo que se ha aprendido hasta el momento.
+
+### Referencias
+NA.
