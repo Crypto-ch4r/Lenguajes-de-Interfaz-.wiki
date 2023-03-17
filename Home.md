@@ -15,6 +15,9 @@
 - :desktop_computer: [Práctica #9 - Rotación a la izquierda](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-9-rotaci%C3%B3n-a-la-izquierda)
 - :desktop_computer: [Práctica #10 - Rotación a la derecha](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-10-rotaci%C3%B3n-a-la-derecha)
 - :desktop_computer: [Práctica #11 - Entrada de datos en consola](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-11-entrada-de-datos-en-consola)
+- :desktop_computer: [Práctica #12 - Saltos incondicionales](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-12-saltos-incondicionales)
+- :desktop_computer: [Práctica #13 - Saltos condicionales](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-13-saltos-condicionales)
+- :desktop_computer: [Práctica #14 - División con entrada de teclado](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-14-divisi%C3%B3n-con-entrada-de-teclado)
 
 ## Tema III - Modularización
 ## Tema IV - Programación de dispositivos
