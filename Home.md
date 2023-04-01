@@ -20,5 +20,9 @@
 - :desktop_computer: [Práctica #14 - División con entrada de teclado](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-II-Pr%C3%A1cticas#pr%C3%A1ctica-14-divisi%C3%B3n-con-entrada-de-teclado)
 
 ## Tema III - Modularización
-## Tema IV - Programación de dispositivos
 
+## Tema IV - Programación de dispositivos
+- :memo: [Apuntes](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-III---Modularizaci%C3%B3n)
+- :desktop_computer:
+- :desktop_computer:
+- :desktop_computer:
