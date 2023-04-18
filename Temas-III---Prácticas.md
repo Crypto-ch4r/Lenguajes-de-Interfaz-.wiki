@@ -16,12 +16,27 @@ Como se mencionó anteriormente, haremos uso de la operación lógica **AND** pa
   <img src="https://user-images.githubusercontent.com/61950097/232916026-66d1f264-6073-4976-8b06-e6c50eb2a677.png" width="550">
 </p>
 
+Empezamos definiendo la sección .data donde vamos a declarar una cadena de caracteres que se imprimirá en la consola antes del resultado. Esta cadena está acompañada de dos caracteres especiales, **0x0A** y **0x0D**, que indican un salto de línea y un retorno de carro. Después definimos la constante **lonmsg** con la directiva **equ** para representar la longitud de la cadena de caracteres que vamos a utilizar.
+
+Después de declarar nuestros datos a utilizar, abrimos la sección .bss donde reservamos un byte de memoria para almacenar el resultado de la operación a realizar. Acto seguido, en la sección .text comenzamos nuestro código con la etiqueta **_start** y se marca como global para indicar que es el punto de entrada principal del programa.
+
+Después de definir el punto de entrada, movemos a los registros **al** y **bl** los números 2 y 1 respectivamente. Después de ello con la instrucción **AND** vamos a realizar la operación lógica entre ambos registros. Después al registro **al** que es donde se ha guardado el resultado de la operación lógica sumaremos un 48 que corresponde al número 0 según la tabla ASCII. Después de esta suma guardamos el resultado en la variable resultado que se definió previamente.
+
+Después hacemos uso de la interrupción 0x80 para imprimir la cadena **msg** en la consola. Nuevamente hacemos uso de la misma instrucción para imprimir el valor almacenado en la variable **resultado**.
+
+Finalmente, cargamos antes de salir los valores 1 y 0 en los registros eax y ebx y llamamos a la interrupción 0x80 para finalizar correctamente el programa.
+
 ### Resultados
 <p align="center">
   <img src="https://user-images.githubusercontent.com/61950097/232916375-c1769eaf-3440-420b-a7a1-3ffff2c59a94.png" width="550">
 </p>
 
+### Análisis
+Obtuvimos el resultado deseado sin muchas dificultades, gracias a prácticas anteriores las nuevas que se van presentando son más fáciles de comprender.
+
 ### Conclusiones
+Podemos concluir en que esta fue una práctica bastante sencilla que nos ayuda a comprender como funcionan las operaciones lógicas de manera sencilla y clara sin mucha complicación.
+
 ### Referencias
 
 # Práctica #2: Operación lógica OR
@@ -42,12 +57,27 @@ Como se mencionó anteriormente, haremos uso de la operación lógica **OR** par
   <img src="https://user-images.githubusercontent.com/61950097/232917006-660a5642-cc01-4352-ad52-e1bbff1c1169.png" width="550">
 </p>
 
+Empezamos definiendo la sección .data donde vamos a declarar una cadena de caracteres que se imprimirá en la consola antes del resultado. Esta cadena está acompañada de dos caracteres especiales, **0x0A** y **0x0D**, que indican un salto de línea y un retorno de carro. Después definimos la constante **lonmsg** con la directiva **equ** para representar la longitud de la cadena de caracteres que vamos a utilizar.
+
+Después de declarar nuestros datos a utilizar, abrimos la sección .bss donde reservamos un byte de memoria para almacenar el resultado de la operación a realizar. Acto seguido, en la sección .text comenzamos nuestro código con la etiqueta **_start** y se marca como global para indicar que es el punto de entrada principal del programa.
+
+Después de definir el punto de entrada, movemos a los registros **al** y **bl** los números 2 y 1 respectivamente. Después de ello con la instrucción **OR** vamos a realizar la operación lógica entre ambos registros. Después al registro **al** que es donde se ha guardado el resultado de la operación lógica sumaremos un 48 que corresponde al número 0 según la tabla ASCII. Después de esta suma guardamos el resultado en la variable resultado que se definió previamente.
+
+Después hacemos uso de la interrupción 0x80 para imprimir la cadena **msg** en la consola. Nuevamente hacemos uso de la misma instrucción para imprimir el valor almacenado en la variable **resultado**.
+
+Finalmente, cargamos antes de salir los valores 1 y 0 en los registros eax y ebx y llamamos a la interrupción 0x80 para finalizar correctamente el programa.
+
 ### Resultados
 <p align="center">
   <img src="https://user-images.githubusercontent.com/61950097/232917166-d7597c9b-7780-43bc-94d3-5fec42882940.png" width="550">
 </p>
 
+### Análisis
+Esta práctica al igual que la anterior fue bastante sencilla de resolver. Pudimos obtener el resultado deseado sin muchas dificultades y gracias a la anterior es realmente fácil de comprender.
+
 ### Conclusiones
+A pesar de ser una práctica relativamente sencilla, es de mucha utilidad ya que nos ayuda a comprender como usar las operaciones lógicas en ensamblador y como es que funcionan las mismas. 
+
 ### Referencias
 
 # Práctica #3: Par o impar
@@ -67,6 +97,13 @@ Las operaciones lógicas ensamblador operan sobre valores booleanos (0 y 1) o bi
 <p align="center">
   <img src="https://user-images.githubusercontent.com/61950097/232917293-1ff2b672-afd8-450c-b101-ffe82854a9fe.png" width="550">
 </p>
+
+Primeramente en la sección **.data** definimos dos cadenas, "Es par" y "Es impar" respectivamente. Ambas seguidas por los caracteres de salto de línea y retorno de carro. Acto seguido, definimos dos constantes que representan la longitud de las dos cadenas que definimos previamente.
+
+Después, en la sección .text comenzamos nuestro código con la etiqueta **_start** y se marca como global para indicar que es el punto de entrada principal del programa. Ya que entramos al programa, cargamos los valores 7 y 1 en los registros **al** y **bl**. Acto seguido, hacemos uso de la operación lógica **AND** para comprobar si el número que se ha cargado en el registro **al** es par o impar.
+
+- **Si el número es par**, el resultado será cero. Por ende, se establece la bandera de cero (zf) en 1.
+- **Si el número es impar**, el resultado será 1. Por ende, se establece la bandera de cero (zf) en 0.
 
 ### Resultados
 
