@@ -185,20 +185,32 @@ Las estructuras de control son herramientas fundamentales en la programación qu
 
 ### Metodología
 **Código**
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/61950097/233759235-dae93b39-4bb4-4a0e-8626-f4ab1b25a01a.png" width="550">
+</p>
 
-Comenzamos definiendo una sección de datos y declarando una variable llamada "resultado" para almacenar el mismo. Acto seguido, definimos una sección de texto y declaramos una etiqueta _start como el punto de entrada del programa. Comenzamos moviendo el valor 3 al registro **ecx**, y luego movemos los valores 0 y 3 a los registros **eax** y **ebx**. Después, el programa entra en un ciclo **for** en el que realizamos varias operaciones aritméticas con los valores de **ecx** y **ebx**. Esto con la finalidad de sumar solamente los número impares (1 y 3).
-El bucle comprueba si ecx y ebx tienen algún bit en común utilizando la operación and, y si es así, resta 2 de ebx.
-Luego, el bucle agrega el valor de ecx a eax, y utiliza la instrucción loop para repetir el bucle hasta que ecx se vuelve cero.
-Después de salir del bucle, el programa agrega el valor ASCII correspondiente a eax, lo mueve a la variable resultado, y lo imprime en la consola utilizando una llamada al sistema int 0x80.
-Finalmente, el programa sale mediante otra llamada al sistema int 0x80.
+Posteriormente, el programa asigna el valor 3 al registro **"ecx"**, y asigna los valores 0 y 3 a los registros **"eax"** y **"ebx"**, respectivamente. Luego, se ejecuta un ciclo for que realiza varias operaciones aritméticas con los valores de **"ecx"** y **"ebx"**, con el objetivo de sumar solo los números impares (1 y 3).
+
+En cada iteración del bucle, se verifica si **"ecx"** y **"ebx"** tienen algún bit en común utilizando la operación **"and"**. Si tienen un bit en común, el programa resta 2 de **"ebx"**. Luego, agrega el valor de **"ecx"** a **"eax"** y utiliza la instrucción **"loop"** para repetir el bucle hasta que **"ecx"** sea cero.
+
+Después de salir del bucle, el programa convierte el valor de **"eax"** a su correspondiente valor ASCII, lo guarda en la variable **"resultado"**, y lo imprime en la consola del sistema utilizando la llamada al sistema **"int 0x80"**. Finalmente, el programa termina su ejecución mediante otra llamada al sistema **"int 0x80"**.
 
 
 ### Resultados
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/61950097/233759408-4306186b-b4f3-49fc-9895-74662dee55fa.png" width="550">
+</p>
 
-
+### Análisis 
+La utilización de la estructura "for" en lenguaje ensamblador es bastante benefisioso ya que permite una programación más eficiente y precisa haciendo solamente las iteraciones necesarias segun lo que necesite el programa.
 
 ### Conclusiones
+
+En conclusión, la implementación de un ciclo for en un programa es bastante sencillo una vez que se ha adquirido el conocimiento necesario para lo mismo. Aplicar este tipo de estructuras de control es de gran beneficio ya que nos permite tener un mejor control de nuestros programas tal y como su nombre lo indica.
+
 ### Referencias
+
+-NA
 
 # Práctica #n: [TITULO]
 ### Resumen
