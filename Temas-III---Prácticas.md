@@ -202,7 +202,7 @@ Después de salir del bucle, el programa convierte el valor de **"eax"** a su co
 </p>
 
 ### Análisis 
-La utilización de la estructura "for" en lenguaje ensamblador es bastante benefisioso ya que permite una programación más eficiente y precisa haciendo solamente las iteraciones necesarias segun lo que necesite el programa.
+La utilización de la estructura "for" en lenguaje ensamblador es bastante beneficioso ya que permite una programación más eficiente y precisa haciendo solamente las iteraciones necesarias según lo que necesite el programa.
 
 ### Conclusiones
 
