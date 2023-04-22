@@ -83,12 +83,15 @@ A pesar de ser una práctica relativamente sencilla, es de mucha utilidad ya que
 # Práctica #3: Par o impar
 
 ### Resumen
+
 En esta práctica realizamos un programa básico en Ensamblador para determinar si un número es **PAR** o **IMPAR**. Para ello, aplicamos conocimiento adquirido en prácticas previas donde utilizamos saltos y operaciones lógicas.
 
 ### Objetivo
+
 Aplicar conocimientos de saltos condicionales y de operaciones lógicas para poder resolver determinado problema.
 
 ### Introducción
+
 Las operaciones lógicas ensamblador operan sobre valores booleanos (0 y 1) o bits individuales de números. En esta práctica, vamos a apoyarnos de dichos bits para determinar si un número es par o impar. Esto imprimirá una cadena que define el resultado. A continuación, se presenta la metodología utilizada para la solución de este problema.
 
 ### Metodología
@@ -105,19 +108,37 @@ Después, en la sección .text comenzamos nuestro código con la etiqueta **_sta
 - **Si el número es par**, el resultado será cero. Por ende, se establece la bandera de cero (zf) en 1.
 - **Si el número es impar**, el resultado será 1. Por ende, se establece la bandera de cero (zf) en 0.
 
+Después, el programa utiliza la instrucción **jz** para saltar a la etiqueta "espar" si la bandera de cero está establecida, es decir, si el número es par. Si la bandera de cero no está establecida, el programa salta a la siguiente instrucción, que muestra la cadena de caracteres "Es impar". En la etiqueta "espar", el programa muestra la cadena de caracteres "Es par" utilizando las interrupciones del sistema operativo. Luego, el programa salta a la etiqueta "salir". En la etiqueta "salir", el programa utiliza las interrupciones del sistema operativo para salir del programa.
+
 ### Resultados
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/61950097/232917468-9752b1df-ef6f-4c7c-ae8b-88e197fb67d1.png" width="550">
 </p>
 
+### Análisis 
+
+En esta práctica hemos hecho uso de conocimientos adquiridos en prácticas pasadas para resolver la problemática en esta práctica actual la cual fue bastante sencillo de comprender obteniendo de esta manera los resultados esperados.
+
 ### Conclusiones
+
+Podemos concluir en que el programa funciona correctamente al momento de verificar si un número es par o impar mostrando el resultado de dicho análisis en la consola del sistema después de realizar operaciones lógicas para determinar el resultado. Este tipo de conocimientos nos pueden ser de utilidad en futuras prácticas con una complejidad mayor.
+
 ### Referencias
 
+- NA.
+
 # Práctica #4: If
+
 ### Resumen
+En esta práctica realizamos un programa que realiza una comparación entre dos números e imprime un resultado en la consola del sistema.
+
 ### Objetivo
+Conocer y aplicar las estructuras de control en lenguaje ensamblador.
+
 ### Introducción
+Las estructuras de control son herramientas fundamentales en la programación que permiten controlar el flujo de ejecución de un programa y en Ensamblador esto no es una excepción. Estas estructuras permiten al ordenador tomar decisiones, repetir bloques de código y saltar a diferentes partes del programa en función de ciertas condiciones que sean cumplidas. Para esta práctica haremos uso del IF.
+
 ### Metodología
 **Código**
 <p align="center">
