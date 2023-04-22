@@ -128,7 +128,7 @@ Podemos concluir en que el programa funciona correctamente al momento de verific
 
 - NA.
 
-# Práctica #4: If
+# Práctica #4: If/If-else
 
 ### Resumen
 En esta práctica realizamos un programa que realiza una comparación entre dos números e imprime un resultado en la consola del sistema.
@@ -137,40 +137,65 @@ En esta práctica realizamos un programa que realiza una comparación entre dos 
 Conocer y aplicar las estructuras de control en lenguaje ensamblador.
 
 ### Introducción
-Las estructuras de control son herramientas fundamentales en la programación que permiten controlar el flujo de ejecución de un programa y en Ensamblador esto no es una excepción. Estas estructuras permiten al ordenador tomar decisiones, repetir bloques de código y saltar a diferentes partes del programa en función de ciertas condiciones que sean cumplidas. Para esta práctica haremos uso del IF.
+Las estructuras de control son herramientas fundamentales en la programación que permiten controlar el flujo de ejecución de un programa y en Ensamblador esto no es una excepción. Estas estructuras permiten al ordenador tomar decisiones, repetir bloques de código y saltar a diferentes partes del programa en función de ciertas condiciones que sean cumplidas. Para esta práctica haremos uso del IF y del ELSE
 
-### Metodología
-**Código**
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/61950097/232917681-167f139d-d327-4fc1-b1b3-675ee09ff233.png" width="550">
-</p>
-
-### Resultados
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/61950097/232917778-6f8113ec-b1e7-4dee-a4f9-0531bb945424.png" width="550">
-</p>
-
-### Conclusiones
-### Referencias
-
-# Práctica #5: If-else
-### Resumen
-### Objetivo
-### Introducción
 ### Metodología
 **Código**
 <p align="center">
   <img src="https://user-images.githubusercontent.com/61950097/232917923-43284334-440e-4122-b0cf-bdf635c1aa47.png" width="550">
 </p>
+A continuación se describe el código línea por línea:
+
+Empezamos definiendo una sección de datos que no han sido inicializados **(.bss)** y una variable llamada **"resultado"** de un byte de tamaño para almacenar el resultado de la comparación. Luego definimos la sección de texto y declaramos la etiqueta _start como el punto de entrada del programa.
+Con los comandos **mov eax, 5** y **mov ebx, 9** muevemos los valores 5 y 9 a los registros **eax** y **ebx**. Después, con el comando **cmp eax, 6**  compara el valor de **eax** con el valor 6. Si **eax** es igual a 6, se salta a la etiqueta **"funcionif"** mediante la instrucción **"jz funcionif".** Si no es igual, salta a la etiqueta **"funcionelse"** mediante la instrucción **"jnz funcionelse".**
+
+- La etiqueta "funcionif" mueve el valor 1 a la variable ebx.
+- La etiqueta "funcionelse" mueve el valor 0 a la variable ebx.
+- La etiqueta salir agrega 48 al valor de ebx (para convertirlo en el código ASCII correspondiente al número) y mueve el valor de ebx a la variable resultado.
+- Las siguientes líneas utilizan la llamada al sistema int 0x80 para imprimir el valor de la variable resultado en la consola. 
+
+Finalmente, se utiliza la llamada al sistema **int 0x80** nuevamente para salir del programa. Establecemos en el registro **eax** un 1 para indicar que el programa se está cerrando y el registro **ebx** se establece en 0 para indicar que no se produjo un error.
 
 ### Resultados
-
 <p align="center">
   <img src="https://user-images.githubusercontent.com/61950097/232918692-5c0dc9d6-9b0c-45c8-80f2-94c6cd660a1c.png" width="550">
 </p>
 <p align="center">
   <img src="https://user-images.githubusercontent.com/61950097/232918163-099927b0-ff24-4eef-9439-385a76b0373f.png" width="550">
 </p>
+
+### Análisis
+Pudimos aplicar de manera eficiente los conocimientos de prácticas anteriores resolviendo de manera sencilla la problemática presentada logrando llegar al resultado deseado.
+
+### Conclusiones
+En conclusión, el programa realizado durante esta práctica es capaz de realizar comparaciones de manera exitosa así como se haría con cualquier lenguaje de programación de alto nivel. Esta práctica fue un buen comienzo para sumergirnos a utilizar estructuras de control cada vez más complejas mientras cursamos la materia.
+
+### Referencias
+- NA.
+
+# Práctica #5: For
+### Resumen
+Para esta práctica vamos a utilizar un cicle for para realizar operaciones aritméticas e imprimir el resultado en la consola del sistema.
+
+### Objetivo
+Conocer y aplicar las estructuras de control en lenguaje ensamblador.
+
+### Introducción
+Las estructuras de control son herramientas fundamentales en la programación que permiten controlar el flujo de ejecución de un programa y en Ensamblador esto no es una excepción. Estas estructuras permiten al ordenador tomar decisiones, repetir bloques de código y saltar a diferentes partes del programa en función de ciertas condiciones que sean cumplidas. Para esta práctica haremos uso del ciclo FOR.
+
+### Metodología
+**Código**
+
+Comenzamos definiendo una sección de datos y declarando una variable llamada "resultado" para almacenar el mismo. Acto seguido, definimos una sección de texto y declaramos una etiqueta _start como el punto de entrada del programa. Comenzamos moviendo el valor 3 al registro **ecx**, y luego movemos los valores 0 y 3 a los registros **eax** y **ebx**. Después, el programa entra en un ciclo **for** en el que realizamos varias operaciones aritméticas con los valores de **ecx** y **ebx**. Esto con la finalidad de sumar solamente los número impares (1 y 3).
+El bucle comprueba si ecx y ebx tienen algún bit en común utilizando la operación and, y si es así, resta 2 de ebx.
+Luego, el bucle agrega el valor de ecx a eax, y utiliza la instrucción loop para repetir el bucle hasta que ecx se vuelve cero.
+Después de salir del bucle, el programa agrega el valor ASCII correspondiente a eax, lo mueve a la variable resultado, y lo imprime en la consola utilizando una llamada al sistema int 0x80.
+Finalmente, el programa sale mediante otra llamada al sistema int 0x80.
+
+
+### Resultados
+
+
 
 ### Conclusiones
 ### Referencias
@@ -183,5 +208,6 @@ Las estructuras de control son herramientas fundamentales en la programación qu
 **Código**
 
 ### Resultados
+### Analisis
 ### Conclusiones
 ### Referencias
