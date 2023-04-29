@@ -186,7 +186,7 @@ Las estructuras de control son herramientas fundamentales en la programación qu
 ### Metodología
 **Código**
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/61950097/233759235-dae93b39-4bb4-4a0e-8626-f4ab1b25a01a.png" width="550">
+  <img src="https://user-images.githubusercontent.com/61950097/233759235-dae93b39-4bb4-4a0e-8626-f4ab1b25a01a.png" width="400">
 </p>
 
 Posteriormente, el programa asigna el valor 3 al registro **"ecx"**, y asigna los valores 0 y 3 a los registros **"eax"** y **"ebx"**, respectivamente. Luego, se ejecuta un ciclo for que realiza varias operaciones aritméticas con los valores de **"ecx"** y **"ebx"**, con el objetivo de sumar solo los números impares (1 y 3).
@@ -212,14 +212,73 @@ En conclusión, la implementación de un ciclo for en un programa es bastante se
 
 -NA
 
-# Práctica #n: [TITULO]
+# Práctica #6: Procedimiento
 ### Resumen
+En está práctica vemos el funcionamiendo de los procedimientos en el lenguaje Ensammblador.
+
 ### Objetivo
+Conocer el funcionamiento de los procedimientos en ensamblador.
+
 ### Introducción
+Un procedimiento es un conjunto de instrucciones que realizan una tarea específica dentro de un programa más grande. Se utilizan para estructurar programas más grandes en secciones más manejables y reutilizables. Los procedimientos permiten a los programadores escribir código modular, reutilizable y fácil de mantener, ya que pueden ser llamados desde diferentes partes del programa.
+
 ### Metodología
 **Código**
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/61950097/235283694-0db29a3b-f8ad-4fde-ae94-a10683f5c0df.png" width="550">
+</p>
+
+Empezamos declarando nuestros mensajes en la sección **.data**. También se crean variables para guardar la longitud de las cadenas. Cada mensaje está seguido por los caracteres 0xA y 0xD, que representan los caracteres de nueva línea y de retorno de carro respectivamente. En la sección .text, se define la etiqueta "imprime" la cual contiene instrucciones que se repiten cada que sea necesario imprimir en la consola haciendo uso de la llamada al sistema **write** y la interrupción 0x80. Por otro lado, la instrucción **"ret"** devuelve el control al llamador, es decir, cuando es llamado se ejecuta el bloque de código y regresa justo a donde fue llamado. 
+
+Acto seguido abrimos la sección de _start en la cual vamos a cargar la dirección de nuestro primer mensaje en el registro **ecx** y la longitud del mismo en el registro **edx**. Acto seguido, con **CALL** llamamos a nuestra etiqueta imprime para realizar la impresión en consola del primer mensaje. Después, se carga el valor 1 en el registro eax, que indica la llamada al sistema exit. Se carga el valor 0 en el registro ebx y se realiza una interrupción 0x80 para salir del programa.
 
 ### Resultados
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/61950097/235283720-a459115b-b033-4245-98aa-a06258055370.png" width="550">
+</p>
+
 ### Analisis
+Hemos podido llegar al resultado esperado con bastante facilidad, logrando imprimir nuestro mensaje por medio de procedimientos en Ensamblador.
+
 ### Conclusiones
+A pesar de que fue una práctica bastante sencilla, podemos concluir en que el uso de procedimientos ofrece varias ventajas en cuanto a modularidad y reutilización de código se refiere, optimizando de está forma códigos de mayor tamaño y facilitando su legibilidad.
+
 ### Referencias
+- NA.
+
+# Práctica #7: Macro
+### Resumen
+En está práctica vemos como imprimir mensajes en la consola del sistema haciendo uso de llamadas al sistema proporcionadas por el mismo mientras usamos una macro definida por nosotros mismos para simplificar el proceso de impresión de dichos mensajes.
+
+### Objetivo
+COnocer y aplicar los macros en Ensamblador.
+
+### Introducción
+
+Los macros son una herramienta de gran utilidad que nos permite simplificar y acelerar el proceso de programación pues permiten la definición de código reutilizable. Un macro es un conjunto de instrucciones que se pueden definir en una sola línea y que se pueden llamar múltiples veces en diferentes partes del programa. Pueden ser de mucha utilidad cuando tenemos código repetitivo.
+
+### Metodología
+**Código**
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/61950097/235284413-1b2cd8b4-de59-42c3-99b3-0c6a9bd12d96.png" width="550">
+</p>
+
+Empezamos nuestro código definiendo una macro llamada **"imprime"** que en este caso nos ayudará a simplificar la impresión de mensajes en la consola del sistema. Para su funcionamiento, **imprime** toma dos argumentos: **el mensaje que se imprimirá** y **la longitud de dicho mensaje**. La macro hace uso de la misma llamada al sistema que hemoss utilizado en prácticas anteriores, pero en este caso simplificando la instrucción de impresión como podemos observar en el código.
+
+Acto seguido despues de declarar la macro, el la sección **.data** definimos dos mensajes siendo **msg1** y **msg2** respectivamente junto con sus respectivas longitudes, seguido de ello podemos ver que se les añadio el salto de línea y retorno de carro de acuerdo a sus carácteres en ASCII **(10 y 13)**.
+
+Acto seguido, en la sección **.text** hacemos uso de nuestra macro dos veces para hacer la impresión de nuestros mensajes definidos en la sección previa. Después de la impresión, el programa finaliza como se ha visto en anteriores prácticas.
+
+### Resultados
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/61950097/235284448-ea3726f9-d930-4427-b452-23f7c33196d9.png" width="550">
+</p>
+
+### Analisis
+Sin muchas complicaciónes fue posible llegar al resultado esperado cumpliendo el objetivo de la práctica.
+
+### Conclusiones
+Podemos concluir en que los macros, pueden resultar de mucha utilidad para simplificar nuestro código en cuánto a estructura y legibilidad se trata pues estos ayudan a evitar escribir código que suele ser repetitivo optimizando de está manera el mismo pues reduce las líneas de código.
+
+### Referencias
+- NA
