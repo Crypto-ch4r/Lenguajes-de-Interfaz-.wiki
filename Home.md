@@ -26,5 +26,7 @@
 - :desktop_computer: [Práctica #3 - Par o impar](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Temas-III---Pr%C3%A1cticas#pr%C3%A1ctica-3-par-o-impar)
 - :desktop_computer: [Práctica #4 - If/If-else](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Temas-III---Pr%C3%A1cticas#pr%C3%A1ctica-4-ifif-else)
 - :desktop_computer: [Práctica #5 - For](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Temas-III---Pr%C3%A1cticas#pr%C3%A1ctica-5-for)
+- :desktop_computer: [Práctica #6 - Procedimiento](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Temas-III---Pr%C3%A1cticas#pr%C3%A1ctica-6-procedimiento)
+- :desktop_computer: [Práctica #7 - Macro(hhttps://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Temas-III---Pr%C3%A1cticas#pr%C3%A1ctica-7-macro)
 
 ## Tema IV - Programación de dispositivos
