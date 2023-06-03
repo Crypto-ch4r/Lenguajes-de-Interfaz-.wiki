@@ -62,7 +62,7 @@ Después, en la sección de datos vamos a definir diferentes datos (cadenas de t
 
 ### Resultados
 
-![image](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/assets/61950097/75e64326-9d46-4961-82f2-91834f9959c2)
+![image](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/assets/61950097/883637f8-6396-4685-9994-3d682e34b301)
 
 ### Análisis
 El programa imprime texto con formatos y colores personalizados, creando una presentación visualmente atractiva en la terminal de manera correcta.
