@@ -70,5 +70,5 @@ El programa imprime texto con formatos y colores personalizados, creando una pre
 ### Conclusiones
 Podemos concluir en que el programa presentado muestra cómo es posible personalizar y controlar la apariencia del texto impreso en la terminal mediante el uso de códigos de control de escape. Al utilizar macros y llamadas al sistema, el programa nos permite modificar el formato y el color del texto, lo que crea una experiencia visualmente agradable al usuario. Este enfoque directo de programación de bajo nivel proporciona un alto nivel de precisión y flexibilidad, lo cual puede ser útil en diversas aplicaciones, como interfaces de usuario basadas en la terminal, presentaciones gráficas y visualización de datos.
 
-Referencias
+### Referencias
 N/A
