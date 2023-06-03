@@ -25,10 +25,10 @@ section .data
 texto db "--------- text ----------"
 lontexto equ $-texto
 
-codigo db 0x1b, "[33;40m", 0x1b, "[2j", 0x1b, "[5;20f"
+codigo db 0x1b, "[33;44m", 0x1b, "[2j", 0x1b, "[5;20f"
 loncodigo equ $-codigo
 
-codigo2 db 0x1b, "33;43m"
+codigo2 db 0x1b, "33;44m"
 loncodigo2 equ $-codigo2
 
 section .text
@@ -62,7 +62,7 @@ Después, en la sección de datos vamos a definir diferentes datos (cadenas de t
 
 ### Resultados
 
-![image](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/assets/61950097/883637f8-6396-4685-9994-3d682e34b301)
+![image](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/assets/61950097/dc14471e-c5dc-4e3f-9bef-647b2fcb23a4)
 
 ### Análisis
 El programa imprime texto con formatos y colores personalizados, creando una presentación visualmente atractiva en la terminal de manera correcta.
