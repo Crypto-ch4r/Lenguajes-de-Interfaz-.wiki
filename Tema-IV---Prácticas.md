@@ -12,6 +12,39 @@ En está practica nos vamos a enfocar en imprimir texto en la salida estándar d
 
 ### Código
 
+```
+%macro imprime 2
+mov eax, 4
+mov ebx, 1
+mov ecx, %1
+mov edx, %2
+int 0x80
+%endmacro
+
+section .data
+texto db "--------- text ----------"
+lontexto equ $-texto
+
+codigo db 0x1b, "[33;40m", 0x1b, "[2j", 0x1b, "[5;20f"
+loncodigo equ $-codigo
+
+codigo2 db 0x1b, "33;43m"
+loncodigo2 equ $-codigo2
+
+section .text
+    global _start
+
+_start:
+
+imprime codigo, loncodigo
+imprime texto, lontexto
+imprime codigo2, loncodigo
+imprime texto, lontexto
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
 
 Empezamos nuestro código definiendo una macro llamada **"imprime"** que toma dos argumentos. La vamos a utilizar para imprimir una cadena de texto en la salida estándar. Los valores de los argumentos se utilizan para configurar los registros necesarios para llamar a la interrupción del sistema "int 0x80" y realizar la llamada al sistema para imprimir el texto.
 
@@ -29,6 +62,7 @@ Después, en la sección de datos vamos a definir diferentes datos (cadenas de t
 
 ### Resultados
 
+![image](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/assets/61950097/75e64326-9d46-4961-82f2-91834f9959c2)
 
 ### Análisis
 El programa imprime texto con formatos y colores personalizados, creando una presentación visualmente atractiva en la terminal de manera correcta.
