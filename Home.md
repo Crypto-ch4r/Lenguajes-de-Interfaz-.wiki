@@ -32,3 +32,6 @@
 ## Tema IV - Programación de dispositivos
 - :memo: [Apuntes](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-IV---Programaci%C3%B3n-de-dispositivos#41---el-buffer-de-video-en-modo-texto)
 - :desktop_computer: [Práctica #1](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-IV---Pr%C3%A1cticas#pr%C3%A1ctica--1)
+- :desktop_computer: [Proyecto final](https://github.com/Crypto-ch4r/Lenguajes-de-Interfaz-/wiki/Tema-IV---Proyecto-Final)
+
+
